@@ -1,0 +1,105 @@
+# Step 2 design (test B of the approved design): which search brings back the expert's evidence?
+# Written BEFORE the run (2026-11-16). Do not change after seeing numbers.
+step: step2_search
+question: "Which search brings back the sentences the expert marked as evidence?"
+why: >-
+  With the expert's evidence in front of it Qwen reached F1 0.874 on the medical test split, with the v1.0
+  search 0.761 (Step 0). The search is the largest gap we have. The analysis of the v1.0 search showed where
+  it loses the evidence: 66% of the evidence sentences share no word with the query, and 44% never enter the
+  candidates of the first search, while the re-ranker drops only 6%.
+
+# ---- what this step can and cannot say (read before the numbers)
+role: >-
+  A FILTER, not a judge. Counting the expert's sentences treats the search unfairly in two known ways, so this
+  step only orders the search methods and passes the best two to Step 3. Step 3 decides, on the ANSWER.
+known_limits:
+  - "Section titles are marked as expert evidence in the data. Fixed here: titles are removed from the evidence
+     when counting (for every method, the old search included). Table and figure captions are kept."
+  - "The same information often sits in another place (for example the abstract). The search may return that
+     place and still be counted as a miss. Counting cannot see this; Step 3 can, because it scores the answer."
+  - "Some expert labels are doubtful. This cannot be repaired here and it affects every method alike."
+
+sample: dev_sample            # configs/dev_sample.yaml (drawn once from the train split)
+questions: with_expert_evidence   # a question without expert evidence has nothing to count
+datasets: [medical, legal]
+
+# ---- who writes the queries: each model writes its own, as in the real system
+writers:
+  glimmer:  {model: glimmer,  label: "Glimmer"}
+  deepseek: {model: deepseek, label: "DeepSeek"}
+# Qwen is added AFTER Step 1 is decided, with the setting Step 1 chose. It is switched on by ONE line in the
+# notebook (QWEN = 'off' or 'on'); the two possible settings are fixed here and nowhere else.
+qwen_settings:
+  'off': {name: qwen,  model: qwen, label: "Qwen, thinking off"}
+  'on':  {name: qwenT, model: qwen, label: "Qwen, thinking on",
+          spec: {extra_body: {chat_template_kwargs: {enable_thinking: true}}, max_tokens: 4000}}
+
+# ---- the three query prompts (prompts/README.md)
+query_prompts:
+  current:    {file: query,            kind: current}      # the model sees the question only (v1.0)
+  options:    {file: query_options,    kind: options}      # the model also sees the answer options
+  per_option: {file: query_per_option, kind: per_option}   # one query per answer option
+
+# ---- the search methods, in order. Each one = the one before it + ONE change.
+# Every method shows the model at most 32 sentences (v1.0: 8 chunks x 4), so the cost per question is the same.
+variants:
+  - name: s1_old
+    label: "1. v1.0 search"
+    change: "The search exactly as in v1.0: chunks of 4 sentences, meaning search, bge re-ranker, 8 chunks."
+    query_prompt: current
+    retrieval: {}
+  - name: s2_no_titles
+    label: "2. + no section titles"
+    change: "Section titles are not searched and not shown (a title is not evidence)."
+    query_prompt: current
+    retrieval: {skip_headings: true}
+  - name: s3_sentences
+    label: "3. + single sentences"
+    change: "Search single sentences; each one returns with one sentence before and after it (Das et al.: search small, return big)."
+    query_prompt: current
+    retrieval: {skip_headings: true, unit: sentence, neighbors: 1, k_candidates: 40, top_k: 32, max_units: 32}
+  - name: s4_das_reranker
+    label: "4. + re-ranker of Das"
+    change: "The re-ranker of Das et al. (mxbai-rerank-large-v1) instead of bge-reranker-base."
+    query_prompt: current
+    retrieval: {skip_headings: true, unit: sentence, neighbors: 1, k_candidates: 40, top_k: 32, max_units: 32,
+                rerank_model: mixedbread-ai/mxbai-rerank-large-v1}
+  - name: s5_keywords
+    label: "5. + keyword search"
+    change: "Keyword search (BM25) fused with meaning search."
+    query_prompt: current
+    retrieval: &best {skip_headings: true, unit: sentence, neighbors: 1, k_candidates: 40, top_k: 32, max_units: 32,
+                      rerank_model: mixedbread-ai/mxbai-rerank-large-v1, keyword_search: true}
+  - name: s6_options
+    label: "6. + options in the query"
+    change: "The model sees the answer options while it writes the query (same search as 5)."
+    query_prompt: options
+    retrieval: *best
+  - name: s7_per_option
+    label: "7. + one query per option"
+    change: "One query per answer option; the rankings are fused (same search as 5)."
+    query_prompt: per_option
+    retrieval: *best
+baseline: s1_old
+
+# ---- the numbers
+main_metric: recall            # per question: share of the expert's sentences (titles removed) that the search returned
+also_reported: [full_coverage, hit_rate, by_evidence_size, recall_with_titles]
+score_of_a_method: "mean over the three writers, on the same questions"
+confidence: {level: 0.95, n_boot: 2000, resample: clusters}   # paired: same units and questions on both sides; the unit is the clinical trial in medical, the contract in legal
+
+selection_rule: >-
+  Decided only when the three writers (Glimmer, DeepSeek, Qwen) are complete in both datasets.
+  Score of a method in a dataset = mean recall over the three writers. A method qualifies when it is not
+  worse than the v1.0 search in either dataset (the 95% interval of the paired difference is not entirely
+  below zero). The qualifying methods are ordered by the sum of their ranks in the two datasets; on a tie the
+  earlier method in the list wins (fewer changes). The best TWO go to Step 3 together with the v1.0 search.
+  If no method qualifies, the v1.0 search stays and Step 3 is not needed.
+result_used_by: "Step 3: Qwen answers the same questions with the v1.0 search and with the two candidates."
+
+before_moving_on: "Read the queries sheet: compare the three query prompts on the same questions."
+
+pilot_docs: 2                 # documents per dataset in the small first run of the query writing
+cost_cap_usd: 20              # query writing stops by itself when the step has spent this much
+# rough, for the first estimate only (the pilot measures the real cost)
+assumed_output_tokens: {current: 20, options: 20, per_option: 70, glimmer_extra: 300, deepseek_extra: 0, thinking_extra: 600}

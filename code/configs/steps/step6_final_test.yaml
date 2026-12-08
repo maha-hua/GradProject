@@ -1,0 +1,142 @@
+# Step 6 design: the final test. Every experiment on the TEST split, once, with the settings fixed in Steps 1 to 3.
+# Written BEFORE the run (2026-11-17). Do not change after seeing numbers.
+step: step6_final_test
+question: "Is a system of two agents with an arbiter better than one agent, and is it worth its cost?"
+research_questions:
+  - "1. How far do the cheap models get when the right evidence is in front of them?   (experiment 1)"
+  - "2. How far do they get with the search?                                            (experiment 3)"
+  - "3. Are two agents with an arbiter better than one agent, and does searching again add anything?   (3, 3b, 4, 5)"
+  - "4. How much does the search save compared with reading the full document?          (experiment 2 against 3)"
+split: test                    # used here for the first time in v1.1
+datasets: [medical, legal]
+fresh_run: "Every answer is produced now. Nothing is copied from v0 or v1.0."
+
+# ---- the search: a TEAM decision, not the outcome of the Step 3 rule (say so in the report)
+search:
+  variant: s6_options          # its settings and its query prompt are read from configs/steps/step2_search.yaml
+  decided_by: "the team, 2026-11-17"
+  step3_rule_said: "s1_old (the v1.0 search stays: no candidate was accepted)"
+  why: >-
+    By the rule written before Step 3, the v1.0 search stays: on the development sample the answers with search 6
+    were not better beyond the margin (medical F1 +0.011, 95% interval -0.001 to +0.023; legal Accuracy +0.003,
+    interval -0.008 to +0.015). The team chose search 6 anyway: it was never worse, the difference was positive in
+    both datasets, it returns more of the expert's sentences (medical 0.565 -> 0.642, legal 0.922 -> 0.938), and
+    it costs about the same per question. This is a departure from the pre-written rule and is reported as one.
+
+# ---- the models (settings in configs/base.yaml; the Qwen setting is the one Step 1 chose)
+models:
+  qwen:     "Qwen (thinking off)"
+  glimmer:  "Glimmer (reasoning low)"
+  deepseek: "DeepSeek"
+single_models: [qwen, glimmer, deepseek]
+two_agents:
+  agents: [qwen, glimmer]      # agent A, agent B (two model families)
+  arbiter: deepseek            # third family (Das et al.)
+
+experiments:
+  exp1:  "1. expert evidence"
+  exp2:  "2. full document"
+  exp3:  "3. one agent + search"
+  exp3b: "3b. one agent, searches again"
+  exp4:  "4. two agents + arbiter"
+  exp5:  "5. two agents + arbiter, search again"
+
+# ---- the full document: ONE model per dataset, by a rule written here before the run
+full_document:
+  model: best_of_experiment_1
+  rule: >-
+    In each dataset separately: the model with the highest main metric in experiment 1 (the model_decides number,
+    after the two fixed rules, on the whole test split) reads the full document. On an exact tie, the cheaper one
+    per question. The model is chosen once, saved, and never chosen again.
+  note: >-
+    A team decision of 2026-11-17 that replaces "Qwen only, fixed in advance" of the approved design. The model is
+    picked from test numbers (experiment 1), so it is reported as a limit. The comparison it serves stays a model
+    against itself: full document against search.
+
+# ---- three notebooks. a and b do not read each other's files and can run at the same time; c starts from the
+# first answers that b saved (the same answers as experiment 3), so it runs after b.
+parts:
+  a:
+    notebook: step6a_expert_evidence_and_full_document
+    title: "Expert evidence (three models), then the full document (the best of them)"
+    experiments: [exp1, exp2]
+    cost_cap_usd: 40
+  b:
+    notebook: step6b_single_agent_search
+    title: "One agent with the search (three models): one search, and searching again"
+    experiments: [exp3, exp3b]          # + the first answers (Stage A), which ARE experiment 3
+    cost_cap_usd: 35
+  c:
+    notebook: step6c_two_agents
+    title: "Two agents with an arbiter: without and with searching again"
+    experiments: [exp4, exp5]
+    needs_part: b
+    cost_cap_usd: 30
+
+# ---- the numbers (all after the two fixed rules, evaluation/rules.py)
+main_metric: {medical: F1, legal: Accuracy}
+metrics:
+  medical: [F1, Accuracy, Gwet_AC1, cited_F1]
+  legal:   [Accuracy, Macro_F1, Gwet_AC1, cited_F1]
+exp1_note: >-
+  Experiment 1 is reported as two numbers from the same answers. model_decides (the main one, comparable with the
+  other experiments): the model answers every question, also the ones without expert evidence. like_paper
+  (comparable with the dataset paper): a question without expert evidence gets the fixed answer directly.
+confidence: {level: 0.95, n_boot: 2000, resample: clusters}   # paired: same units and questions on both sides; the unit is the clinical trial in medical, the contract in legal
+
+# ---- the comparisons (b minus a on the main metric, paired, with its interval). Nothing is selected by them.
+# BEST = the model of the full document in that dataset.
+comparisons:
+  - {what: "search vs expert evidence (Qwen)",          a: exp1/qwen,      b: exp3/qwen}
+  - {what: "search vs expert evidence (Glimmer)",       a: exp1/glimmer,   b: exp3/glimmer}
+  - {what: "search vs expert evidence (DeepSeek)",      a: exp1/deepseek,  b: exp3/deepseek}
+  - {what: "search vs full document (same model)",      a: exp2/BEST,      b: exp3/BEST}
+  - {what: "searching again, one agent (Qwen)",         a: exp3/qwen,      b: exp3b/qwen}
+  - {what: "searching again, one agent (Glimmer)",      a: exp3/glimmer,   b: exp3b/glimmer}
+  - {what: "searching again, one agent (DeepSeek)",     a: exp3/deepseek,  b: exp3b/deepseek}
+  - {what: "two agents vs one agent (Qwen)",            a: exp3/qwen,      b: exp4/multi}
+  - {what: "two agents vs one agent (Glimmer)",         a: exp3/glimmer,   b: exp4/multi}
+  - {what: "two agents vs one agent (DeepSeek)",        a: exp3/deepseek,  b: exp4/multi}
+  - {what: "searching again, two agents",               a: exp4/multi,     b: exp5/multi}
+  - {what: "proposed system vs one agent (Qwen)",       a: exp3/qwen,      b: exp5/multi}
+  - {what: "proposed system vs one agent (Glimmer)",    a: exp3/glimmer,   b: exp5/multi}
+  - {what: "proposed system vs one agent (DeepSeek)",   a: exp3/deepseek,  b: exp5/multi}
+  - {what: "proposed system vs one agent that searches again (Qwen)",     a: exp3b/qwen,     b: exp5/multi}
+  - {what: "proposed system vs one agent that searches again (Glimmer)",  a: exp3b/glimmer,  b: exp5/multi}
+  - {what: "proposed system vs one agent that searches again (DeepSeek)", a: exp3b/deepseek, b: exp5/multi}
+
+pilot_docs: 2                  # documents per dataset in the small first run (its answers are kept)
+
+# ---- ROUGH cost in US dollars, for the first table only. NOT a measurement: the v1.0 test costs, scaled for the
+# model prices and for the new search (about 10% more text). The pilot measures the real cost.
+rough_cost_usd:
+  medical:
+    stage_a/qwen: 2.5
+    stage_a/glimmer: 5.1
+    stage_a/deepseek: 2.2
+    exp1/qwen: 1.6
+    exp1/glimmer: 3.3
+    exp1/deepseek: 1.3
+    exp2/qwen: 8.7
+    exp2/glimmer: 14.5
+    exp2/deepseek: 8.5
+    exp3b/qwen: 1.75
+    exp3b/glimmer: 3.6
+    exp3b/deepseek: 1.5
+    exp4/multi: 5.3
+    exp5/multi: 7.9
+  legal:
+    stage_a/qwen: 1.25
+    stage_a/glimmer: 2.5
+    stage_a/deepseek: 1.1
+    exp1/qwen: 0.75
+    exp1/glimmer: 1.5
+    exp1/deepseek: 0.6
+    exp2/qwen: 1.6
+    exp2/glimmer: 3.4
+    exp2/deepseek: 1.6
+    exp3b/qwen: 0.6
+    exp3b/glimmer: 1.2
+    exp3b/deepseek: 0.55
+    exp4/multi: 2.05
+    exp5/multi: 2.75

@@ -1,0 +1,4 @@
+
+SECOND LOOK
+You answered this question before: {own_answer} (evidence: {own_cited}).
+A new search added more passages to the TEXT above. Re-evaluate using the whole TEXT.

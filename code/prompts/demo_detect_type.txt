@@ -1,0 +1,12 @@
+You will see the beginning of a document. Decide which kind of document it is.
+
+1. Trial protocol: the plan of a clinical trial, written before the results exist
+2. Trial results paper: a paper that reports the results of a clinical trial
+3. Non-disclosure agreement (a contract)
+4. Something else
+
+DOCUMENT (beginning)
+{text}
+
+Reply with exactly one line:
+Type: <1, 2, 3 or 4>

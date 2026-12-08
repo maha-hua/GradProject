@@ -1,0 +1,19 @@
+# SPIRIT-CONSORT-ELM (+ SPIRIT-CONSORT-TM full texts)
+dataset: medical
+data_dir: data/medical          # relative to SHARED root (GradProject-shared)
+files:
+  dataset: Dataset.csv
+  questions: Questions.csv
+  sentences: sentences.csv
+unit_name: sentence
+
+domain:
+  persona: >-
+    You are an expert clinical-trial reporting auditor (SPIRIT 2013 / CONSORT 2010 guidelines).
+    Your job is to check whether a trial protocol or results paper reports a specific checklist item.
+  general_instruction: >-
+    This instrument evaluates the adherence of trial protocol and result papers to the SPIRIT and
+    CONSORT reporting guidelines. It contains factual questions about the presence or absence of
+    specific information in these documents. Rely solely on the provided text. Do not include any
+    numbers that are not part of the OPTIONS. Ensure that the numbers and the corresponding option
+    text are consistent and aligned.

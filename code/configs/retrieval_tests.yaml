@@ -1,0 +1,76 @@
+# ============================================================
+# Search tests (decision 7 in the decisions log).
+# They measure the SEARCH only: how many of the expert's evidence sentences does it bring back?
+# No paid model is called, except for `query: model:<name>` (see below).
+#
+# Each test = the retrieval settings of base.yaml + the changes written under `retrieval:`.
+# To add a test, add a block here. Nothing else changes.
+#
+# query:  item          the fixed query of v1.0 (checklist item name + question)
+#         question      the question text only
+#         model:<name>  queries written by a model. Write them first (small cost, shown before it runs):
+#                       python evaluation/retrieval_tests.py write-queries --dataset medical --model qwen
+#
+# All tests show the model at most 32 sentences, like v1.0 (8 chunks x 4 sentences),
+# so the cost per question stays the same and the comparison is fair.
+# ============================================================
+
+tests:
+
+  test0_current:
+    about: "Search test 0. The v1.0 search: chunks of 4 sentences, meaning search, 8 chunks kept."
+    query: item
+    retrieval: {}
+
+  test1_sentence_w1:
+    about: "Search test 1. Das's search-small-return-big, adapted: search single sentences, each brings 1 sentence before and after."
+    query: item
+    retrieval: {unit: sentence, neighbors: 1, k_candidates: 40, top_k: 32, max_units: 32}
+
+  test1_sentence_w2:
+    about: "Search test 1 with 2 neighbours on each side."
+    query: item
+    retrieval: {unit: sentence, neighbors: 2, k_candidates: 40, top_k: 32, max_units: 32}
+
+  test1_sentence_w1_mxbai:
+    about: "Search test 1 with the re-ranker of Das et al. (mxbai-rerank-large-v1)."
+    query: item
+    retrieval: {unit: sentence, neighbors: 1, k_candidates: 40, top_k: 32, max_units: 32,
+                rerank_model: mixedbread-ai/mxbai-rerank-large-v1}
+
+  test2_keywords_w1:
+    about: "Search test 2. Test 1 plus keyword search (BM25) fused with meaning search."
+    query: item
+    retrieval: {unit: sentence, neighbors: 1, k_candidates: 40, top_k: 32, max_units: 32, keyword_search: true}
+
+  test2_keywords_w1_mxbai:
+    about: "Search test 2 with the re-ranker of Das et al."
+    query: item
+    retrieval: {unit: sentence, neighbors: 1, k_candidates: 40, top_k: 32, max_units: 32, keyword_search: true,
+                rerank_model: mixedbread-ai/mxbai-rerank-large-v1}
+
+  # ---- search test 3: the query. Copy the settings of the best test above into both blocks before running.
+  test3_question_query:
+    about: "Search test 3. Same search as test 2, the query is the question text only."
+    query: question
+    retrieval: {unit: sentence, neighbors: 1, k_candidates: 40, top_k: 32, max_units: 32, keyword_search: true}
+
+  test3_model_query:
+    about: "Search test 3. Same search as test 2, the query is written by Qwen (as in v1.0 Stage A)."
+    query: model:qwen
+    retrieval: {unit: sentence, neighbors: 1, k_candidates: 40, top_k: 32, max_units: 32, keyword_search: true}
+
+  # ---- extra checks, run once
+  extra_mmr:
+    about: "Decision 7 leaves MMR out. This test measures that choice: test 1 plus MMR."
+    query: item
+    retrieval: {unit: sentence, neighbors: 1, k_candidates: 40, top_k: 32, max_units: 32, mmr_lambda: 0.5}
+
+  extra_chunks_keywords:
+    about: "v1.0 chunks plus keyword search: the effect of keywords alone."
+    query: item
+    retrieval: {keyword_search: true}
+
+# run in this order when --tests is not given (test3_model_query needs write-queries first, so it is not here)
+default: [test0_current, test1_sentence_w1, test1_sentence_w2, test1_sentence_w1_mxbai,
+          test2_keywords_w1, test2_keywords_w1_mxbai, test3_question_query, extra_mmr, extra_chunks_keywords]

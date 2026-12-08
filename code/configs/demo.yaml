@@ -1,0 +1,47 @@
+# ============================================================
+# demo.yaml — settings of the demo (Step 7). Nothing about the demo is written inside the code.
+# The demo runs the SAME code as the experiments. The search and the two agents are read from
+# configs/steps/step6_final_test.yaml, the models and prices from configs/base.yaml.
+# ============================================================
+
+# ---- which system answers (the first one is selected when the page opens)
+# exp: the experiment whose code runs.  model: only for a single agent.
+systems:
+  two_agents_research: {label: "Two agents + arbiter, search again (experiment 5)", exp: exp5}
+  two_agents:          {label: "Two agents + arbiter (experiment 4)",               exp: exp4}
+  single_qwen:         {label: "One agent: Qwen (experiment 3)",                    exp: exp3, model: qwen}
+  single_glimmer:      {label: "One agent: Glimmer (experiment 3)",                 exp: exp3, model: glimmer}
+  single_deepseek:     {label: "One agent: DeepSeek (experiment 3)",                exp: exp3, model: deepseek}
+default_system: two_agents_research
+
+# ---- the kinds of document the demo knows. dataset = which config and checklist are used.
+# doc_type is the text shown to the model (the same text as in the experiments).
+kinds:
+  medical_protocol: {label: "Trial protocol (medical)",       dataset: medical, doc_type: "Trial protocol",
+                     applicability: Protocol, sections: true}
+  medical_results:  {label: "Trial results paper (medical)",  dataset: medical, doc_type: "Trial results paper",
+                     applicability: Results, sections: true}
+  legal:            {label: "Non-disclosure agreement (legal)", dataset: legal,
+                     doc_type: "Non-disclosure agreement (contract)", sections: false}
+  other:            {label: "Other (needs a questions file)", dataset: custom, doc_type: "Document", sections: true}
+
+# ---- recognising the kind of an uploaded document: ONE cheap call (prompts/demo_detect_type.txt)
+detect:
+  model: deepseek            # a name from base.yaml
+  first_chars: 6000          # only the beginning of the document is sent
+  choices: {1: medical_protocol, 2: medical_results, 3: legal, 4: other}
+
+# ---- a document from a third field ("other"): NOT measured in the research. The demo says so on the page.
+# The persona and the instruction below are generic; the questions come from the uploaded questions file.
+custom_domain:
+  base_config: legal         # only the model and search settings are taken from it
+  persona: >-
+    You are an expert document reviewer. Your job is to check whether a document reports a specific checklist item.
+  general_instruction: >-
+    This instrument contains factual questions about the presence or absence of specific information in the
+    document. Rely solely on the provided text. Do not include any numbers that are not part of the OPTIONS.
+
+# ---- running
+concurrency: 8               # questions answered in parallel
+cost_cap_usd: 2.0            # the run stops when one document has cost this much
+pdf_warning: "PDF text extraction is not reliable (columns, tables, headers). A plain-text file gives better answers."

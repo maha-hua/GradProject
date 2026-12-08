@@ -1,0 +1,105 @@
+# One file for the decisions. Each step writes its result here; the next step reads it.
+# A step refuses to run when the decision of an earlier step is missing.
+# Written by the notebooks. Do not edit by hand.
+step0_check_basics:
+  status: passed
+  date: '2026-11-16'
+  runs_checked: 32
+  different_numbers: 0
+  conditional_rule_vs_experts:
+    train: 1446 of 1507
+    valid: 230 of 242
+  source: notebooks/step0_check_basics.ipynb, run on 2026-11-16
+step1_qwen_thinking:
+  status: passed
+  deciding_number: model_decides
+  prompt_per_model:
+    qwen:
+      variant: qwen_current
+      prompt: judge
+      why: the only prompt tested for this setting
+    qwenT:
+      variant: qwenT_current
+      prompt: judge
+      why: the only prompt tested for this setting
+  qwen:
+    thinking: false
+    variant: qwen_current
+    why: better in at least one dataset, not worse in the other
+  ranking:
+  - variant: qwen_current
+    average_rank: 1.0
+    cost_usd: 2.21
+  - variant: qwenT_current
+    average_rank: 2.0
+    cost_usd: 10.47
+  best_two_settings:
+  - qwen_current
+  - qwenT_current
+  date: '2026-11-16'
+step2_search:
+  status: passed
+  qwen_setting: 'off'
+  baseline: s1_old
+  candidates_for_step3:
+  - s6_options
+  - s4_das_reranker
+  ranking:
+    s1_old: 12
+    s2_no_titles: 10
+    s3_sentences: 11
+    s4_das_reranker: 6
+    s5_keywords: 6
+    s6_options: 3
+    s7_per_option: 7
+  note: 'A filter only: Step 3 decides on the answer.'
+  source: notebooks/step2_search.ipynb
+  date: '2026-11-16'
+step3_search_effect:
+  status: passed
+  qwen_setting: 'off'
+  search: s1_old
+  search_label: 1. v1.0 search
+  why: 'no candidate was accepted: the v1.0 search stays'
+  accepted: []
+  retrieval: {}
+  query_prompt: current
+  query_prompt_file: query
+  source: notebooks/step3_search_effect_on_answers.ipynb
+  date: '2026-11-16'
+step6_final_test:
+  status: passed
+  split: test
+  search: s6_options
+  search_decided_by: the team, 2026-11-17
+  step3_rule_said: 's1_old (the v1.0 search stays: no candidate was accepted)'
+  full_document_model:
+    medical: qwen
+    legal: deepseek
+  source: notebooks/step6_results_to_excel.ipynb
+  date: '2026-11-18'
+step2b_semantic:
+  status: passed
+  qwen_setting: 'off'
+  measure: RAGAS context recall (semantic)
+  judge: deepseek
+  baseline: s1_old
+  candidates:
+  - s6_options
+  - s4_das_reranker
+  ranking:
+    s1_old: 12
+    s2_no_titles: 10
+    s3_sentences: 11
+    s4_das_reranker: 6
+    s5_keywords: 6
+    s6_options: 3
+    s7_per_option: 7
+  exact_count_candidates:
+  - s6_options
+  - s4_das_reranker
+  same_two_candidates_as_exact_count: true
+  kendall_tau_vs_exact_ranking: 1.0
+  note: Filter for the redo of the experiments. Step 2's entry is kept as it was.
+  source: notebooks/step2b_semantic.ipynb
+  date: '2026-11-23'

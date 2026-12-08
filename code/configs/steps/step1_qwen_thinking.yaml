@@ -1,0 +1,45 @@
+# Step 1 design (test A of the approved design, 2026-11-16): does Qwen run with thinking on?
+# Written BEFORE the run. Do not change after seeing numbers.
+step: step1_qwen_thinking
+question: "With the right evidence in front of it, does Qwen judge better with thinking on?"
+why: "Glimmer always reasons and Qwen ran with thinking off, so the models are not compared fairly until the effect of thinking is known (decisions log, note 9)."
+
+sample: dev_sample            # configs/dev_sample.yaml: drawn once from the train split
+datasets: [medical, legal]
+
+method:
+  - "A question WITH expert evidence: the model sees the expert's sentences only."
+  - "A question WITHOUT expert evidence: the model sees passages from the v1.0 search (fixed query) and answers."
+  - "Two numbers come from the same run, at no extra cost:"
+  - "  model_decides = the model's answers + the two fixed rules  (the system as it will really run)"
+  - "  like_paper    = a question without expert evidence gets its fixed answer directly (Jiang et al., 2026)"
+
+# 2 variants: the same model and the same prompt, thinking off and on. Names are used as folder and sheet names.
+model_settings:
+  qwen:      {model: qwen,     label: "Qwen, thinking off"}
+  qwenT:     {model: qwen,     label: "Qwen, thinking on",
+              spec: {extra_body: {chat_template_kwargs: {enable_thinking: true}}, max_tokens: 4000}}
+prompts:
+  current: {file: judge}
+# max_tokens 4000 with thinking is an engineering value (no source). The run reports how many answers hit the limit.
+
+deciding_metric: {medical: F1, legal: Accuracy}
+deciding_number: model_decides       # like_paper is reported for comparison with the paper, it never decides
+confidence: {level: 0.95, n_boot: 2000, resample: clusters}   # paired, same units for both sides; the unit is the clinical trial in medical
+
+selection_rule:
+  prompt_per_model:
+    - "Only the current prompt is used (the prompt is not varied in the approved design)."
+  qwen_thinking: >-
+    For each dataset: difference = thinking on minus thinking off, with its 95% interval. Thinking on is better in
+    at least one dataset and not worse in the other -> thinking ON. Thinking off is better in at least one and not
+    worse in the other -> OFF. Inside the margin of error in both datasets -> OFF (the cheaper). Better in one
+    dataset and worse in the other -> OFF (the baseline), and the conflict is reported.
+  best_two_settings: "Not used in the approved design."
+result_used_by: "The winning setting is 'Qwen' in every later experiment (search effect, and all test experiments)."
+
+before_moving_on: "Read the wrong answers in the Excel file."
+
+pilot_docs: 2                 # documents per dataset in the small first run (checks the pipeline, measures the cost)
+cost_cap_usd: 25              # the run stops by itself when it has spent this much
+assumed_output_tokens: {current: 90, thinking_extra: 900, glimmer_extra: 300}   # rough, for the first estimate only

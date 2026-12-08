@@ -1,0 +1,87 @@
+# ============================================================
+# systems.yaml: every setting of the demo. Nothing about the demo is written inside the code.
+#
+# The demo runs the SAME code as the final test (configs/steps/step6_final_test.yaml):
+# the same search (s6_options), the same prompts, the same two fixed rules.
+# The defaults are the winners by the cost-against-performance rule of the report (Section 4.2.10):
+#   medical: one Qwen agent with the search (experiment 3)
+#   legal:   one DeepSeek agent that searches again (experiment 3b)
+# test_score and cents_per_question are the measured test-split values (results_all_runs.xlsx).
+# ============================================================
+
+datasets:
+  medical:
+    label: "Medical · SPIRIT-CONSORT"
+    metric: F1
+    default_system: qwen_exp3
+    second_system: deepseek_exp3          # the second card on the set-up page
+  legal:
+    label: "Legal · ContractNLI"
+    metric: Accuracy
+    default_system: deepseek_exp3b
+    second_system: qwen_exp3
+
+# kind: single = one agent (exp3: one search, exp3b: searches again when the evidence is missing)
+#       multi  = two agents (Qwen + Glimmer) and an arbiter (exp4; exp5 = each agent searches again first)
+# needs_key: the environment variable that must be set for this system to be offered
+systems:
+  qwen_exp3:        {label: "Qwen + RAG",               sub: "Single agent",               kind: single, model: qwen,     exp: exp3,  needs_key: DEEPINFRA_API_KEY}
+  qwen_exp3b:       {label: "Qwen + RAG, searches again", sub: "Single agent",             kind: single, model: qwen,     exp: exp3b, needs_key: DEEPINFRA_API_KEY}
+  deepseek_exp3:    {label: "DeepSeek + RAG",           sub: "Single agent",               kind: single, model: deepseek, exp: exp3,  needs_key: DEEPINFRA_API_KEY}
+  deepseek_exp3b:   {label: "DeepSeek + RAG, searches again", sub: "Single agent",         kind: single, model: deepseek, exp: exp3b, needs_key: DEEPINFRA_API_KEY}
+  glimmer_exp3:     {label: "Glimmer + RAG",            sub: "Single agent",               kind: single, model: glimmer,  exp: exp3,  needs_key: DEEPINFRA_API_KEY}
+  glimmer_exp3b:    {label: "Glimmer + RAG, searches again", sub: "Single agent",          kind: single, model: glimmer,  exp: exp3b, needs_key: DEEPINFRA_API_KEY}
+  haiku_exp3:       {label: "Claude Haiku + RAG",       sub: "Single agent",               kind: single, model: haiku,    exp: exp3,  needs_key: ANTHROPIC_API_KEY}
+  sonnet_exp3:      {label: "Claude Sonnet + RAG",      sub: "Single agent",               kind: single, model: sonnet,   exp: exp3,  needs_key: ANTHROPIC_API_KEY}
+  multi_exp4:       {label: "Two agents + arbiter",     sub: "Qwen + Glimmer, DeepSeek decides", kind: multi, exp: exp4, needs_key: DEEPINFRA_API_KEY}
+  multi_exp5:       {label: "Two agents + arbiter, search again", sub: "The proposed system (experiment 5)", kind: multi, exp: exp5, needs_key: DEEPINFRA_API_KEY}
+
+# measured on the test split (results_all_runs.xlsx): [main metric, cents per question]
+measured:
+  medical:
+    qwen_exp3: [0.7693, 0.0606]
+    qwen_exp3b: [0.7626, 0.1005]
+    deepseek_exp3: [0.7510, 0.0405]
+    deepseek_exp3b: [0.7391, 0.0675]
+    glimmer_exp3: [0.7642, 0.1225]
+    glimmer_exp3b: [0.7615, 0.2021]
+    haiku_exp3: [0.6754, 0.0377]
+    sonnet_exp3: [0.7193, 0.7517]
+    multi_exp4: [0.7702, 0.3078]
+    multi_exp5: [0.7747, 0.3647]
+  legal:
+    qwen_exp3: [0.7791, 0.0551]
+    qwen_exp3b: [0.7881, 0.0799]
+    deepseek_exp3: [0.7896, 0.0388]
+    deepseek_exp3b: [0.8025, 0.0556]
+    glimmer_exp3: [0.7312, 0.1113]
+    glimmer_exp3b: [0.7513, 0.1773]
+    haiku_exp3: [0.7805, 0.0353]
+    sonnet_exp3: [0.8412, 0.7099]
+    multi_exp4: [0.7685, 0.2569]
+    multi_exp5: [0.7814, 0.2839]
+
+# Claude models (same specs as evaluation/claude_runs.py)
+claude_models:
+  haiku:
+    backend: anthropic
+    base_url: https://api.anthropic.com
+    api_key_env: ANTHROPIC_API_KEY
+    anthropic_version: "2023-06-01"
+    max_concurrency: 8
+    model: claude-haiku-5-5
+    extra_body: {thinking: {type: disabled}}
+    price_per_m: {input: 0.10, output: 0.50}
+  sonnet:
+    backend: anthropic
+    base_url: https://api.anthropic.com
+    api_key_env: ANTHROPIC_API_KEY
+    anthropic_version: "2023-06-01"
+    max_concurrency: 8
+    model: claude-sonnet-5-5
+    extra_body: {thinking: {type: between_tools}}
+    price_per_m: {input: 2.00, output: 10.00}
+
+# the demo is public: stop paying once this much was spent since the server started
+spend_cap_usd: 5.0
+split: test

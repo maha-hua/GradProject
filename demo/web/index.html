@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checklist Verifier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 12l2 2 4-4"/></svg></span>Checklist Verifier</div>
+    <nav class="steps">
+      <button data-page="setup" class="on">1 Set up</button>
+      <button data-page="answer" disabled>2 Answer</button>
+      <button data-page="cost">3 Cost &amp; history</button>
+    </nav>
+  </header>
+  <div id="mockbar" class="mockbar" hidden>Mock mode: fake models, the answers mean nothing and cost nothing.</div>
+
+  <!-- ===================== 1. set up ===================== -->
+  <section id="page-setup" class="page">
+    <div class="grid">
+      <div>
+        <p class="eyebrow">Graduation project · University of Jeddah</p>
+        <h1>Does this document meet<br>the checklist item?</h1>
+        <p class="lead">Pick a document and a question. The model answers and points to the exact sentences it used, and you compare it with the expert.</p>
+
+        <div class="card form">
+          <div class="field">
+            <label><span class="n">1</span>Dataset</label>
+            <div class="seg" id="datasets"></div>
+          </div>
+          <div class="field">
+            <label><span class="n">2</span>Document</label>
+            <div class="combo" id="doc-combo">
+              <input id="doc-input" placeholder="Search documents…" autocomplete="off">
+              <span class="chev"></span>
+              <ul class="menu" hidden></ul>
+            </div>
+          </div>
+          <div class="field">
+            <label><span class="n">3</span>Question <em>· listed for this document</em></label>
+            <div class="combo" id="q-combo">
+              <input id="q-input" placeholder="Search questions…" autocomplete="off" disabled>
+              <span class="chev"></span>
+              <ul class="menu" hidden></ul>
+            </div>
+          </div>
+          <div class="field">
+            <label><span class="n">4</span>Model <em>· optional, the default is ready</em></label>
+            <div class="models" id="models"></div>
+            <div id="more" class="more" hidden></div>
+            <p class="hint" id="model-hint"></p>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="run-card">
+          <p class="eyebrow light">Your run</p>
+          <dl>
+            <dt>Dataset</dt><dd id="r-ds">–</dd>
+            <dt>Document</dt><dd id="r-doc">–</dd>
+            <dt>Question</dt><dd id="r-q">–</dd>
+            <dt>Model</dt><dd id="r-model">–</dd>
+          </dl>
+          <hr>
+          <dl><dt>Est. cost</dt><dd id="r-cost" class="orange">–</dd></dl>
+          <button id="run" class="run" disabled>Run <span>→</span></button>
+          <p id="run-status" class="run-status"></p>
+        </div>
+        <div class="note"><span class="i">i</span><span>Only steps 2 and 3 are needed. Everything else has a sensible default.</span></div>
+        <div class="note small" id="score-note"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================== 2. answer ===================== -->
+  <section id="page-answer" class="page" hidden>
+    <div class="answer-head">
+      <div>
+        <div class="chips" id="a-chips"></div>
+        <h2 id="a-title"></h2>
+      </div>
+      <div class="verdict" id="a-verdict"></div>
+    </div>
+    <div class="pair">
+      <div class="card side model">
+        <div class="side-top"><span class="tag blue">Model answer</span><span class="muted" id="a-sys"></span></div>
+        <div class="big" id="a-model"></div>
+        <p class="sub">Evidence the model cited</p>
+        <div id="a-model-ev"></div>
+        <details class="reason">
+          <summary>Model's reasoning</summary>
+          <div id="a-reason"></div>
+        </details>
+      </div>
+      <div class="card side expert">
+        <div class="side-top"><span class="tag orange">Expert answer</span><span class="muted">Original annotation</span></div>
+        <div class="big" id="a-expert"></div>
+        <p class="sub">Evidence the expert marked</p>
+        <div id="a-expert-ev"></div>
+      </div>
+    </div>
+    <div class="answer-foot">
+      <div class="legend"><span class="dot blue"></span>Model <span class="dot orange"></span>Expert</div>
+      <div><button class="ghost" id="again">Try another question</button><button class="primary" id="to-cost">See cost <span>→</span></button></div>
+    </div>
+  </section>
+
+  <!-- ===================== 3. cost ===================== -->
+  <section id="page-cost" class="page" hidden>
+    <h1 class="h-cost">What did it cost?</h1>
+    <div class="stats">
+      <div class="stat blue"><p>This question</p><b id="c-this">$0.000</b><small id="c-tokens">no run yet</small></div>
+      <div class="stat"><p>Spent so far</p><b id="c-spent">$0.00</b><small>In this demo session</small></div>
+      <div class="stat"><p>Requests</p><b id="c-n">0</b><small><span class="green" id="c-match">0 match</span> the expert</small></div>
+    </div>
+    <div class="card history">
+      <div class="hist-top"><h3>Request history</h3><button class="soft" id="export">Export</button></div>
+      <table>
+        <thead><tr><th>Time</th><th>Document</th><th>Question</th><th>Model</th><th>Answer</th><th>vs Expert</th><th class="r">Cost</th></tr></thead>
+        <tbody id="hist"></tbody>
+      </table>
+      <p class="empty" id="hist-empty">No question was asked yet.</p>
+    </div>
+    <div class="right"><button class="run small" id="new">+ Ask a new question</button></div>
+  </section>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
