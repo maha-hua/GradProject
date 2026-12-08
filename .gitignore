@@ -1,0 +1,11 @@
+# keys never go in the repository
+.env
+*.env
+secrets*
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# local work
+/tmp/
+gp_work/

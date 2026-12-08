@@ -1,0 +1,6 @@
+
+CONFLICT RESOLUTION
+You are the arbiter. Two agents could not agree, even after a revision round.
+Agent A answered: {a} (evidence: {ca}). Rationale: {ra}
+Agent B answered: {b} (evidence: {cb}). Rationale: {rb}
+Weigh both rationales against the TEXT and the question-specific instruction, and give the answer best supported by the TEXT.

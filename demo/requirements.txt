@@ -1,0 +1,3 @@
+# the demo server (the research code's own needs are in code/requirements.txt)
+fastapi>=0.110
+uvicorn>=0.29

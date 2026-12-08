@@ -1,0 +1,43 @@
+# Step 3 design (test C of the approved design): does the better search give better ANSWERS?
+# Written BEFORE the run (2026-11-16). Do not change after seeing numbers.
+step: step3_search_effect
+question: "Does a search that returns more of the expert's sentences also give better answers?"
+why: >-
+  Step 2 only counts the expert's sentences, and that count is unfair to the search in known ways (the same
+  information may sit in another place, such as the abstract; some labels are doubtful). A search can return
+  more of the marked sentences without improving the answer (Liu et al., TACL 2024). So the search is chosen
+  here, on the answer itself.
+
+sample: dev_sample            # configs/dev_sample.yaml: ALL its questions, with and without expert evidence
+datasets: [medical, legal]
+
+# ---- what is compared: nothing is chosen in this file
+searches: "The v1.0 search (s1_old) and the candidates Step 2 recorded in configs/decisions.yaml. Their settings and query prompts are read from configs/steps/step2_search.yaml."
+model: "Qwen, with the setting Step 1 recorded in configs/decisions.yaml (read automatically)."
+method:
+  - "For every question: Qwen's query (the one saved by Step 2 when it exists, otherwise written now with the same query prompt) -> the search -> the judge prompt (prompts/judge.txt) -> the two fixed rules."
+  - "The three runs differ only in the search (and in the query prompt that belongs to that search)."
+  - "Every search shows the model at most 32 sentences."
+
+deciding_metric: {medical: F1, legal: Accuracy}
+confidence: {level: 0.95, n_boot: 2000, resample: clusters}   # paired, same units and questions on both sides; the unit is the clinical trial in medical, the contract in legal
+
+selection_rule: >-
+  A candidate is ACCEPTED when its answers are better than those of the v1.0 search in both datasets, or better
+  in one and not worse in the other (95% interval of the paired difference). If no candidate is accepted, the
+  v1.0 search stays. If one is accepted, it is chosen. If both are accepted, they are compared with each other
+  by the same rule; when neither is better, the one with fewer changes (earlier in the Step 2 list) is chosen.
+result_used_by: "The chosen search (its settings and its query prompt) is used by every model in the final test."
+
+# ---- reported from the same files, at no extra cost (it never decides)
+also_reported: >-
+  Found but not counted: among the questions that have expert evidence, how often is the answer correct when the
+  search returned NONE of the expert's sentences (titles removed), SOME of them, or ALL of them. This measures how
+  much the sentence count of Step 2 underrates the search.
+
+before_moving_on: "Read the wrong answers in the Excel file."
+
+pilot_docs: 2                 # documents per dataset in the small first run
+cost_cap_usd: 20              # the run stops by itself when the step has spent this much
+# rough, for the first estimate only (the pilot measures the real cost)
+assumed: {output_tokens: 70, thinking_extra: 550, query_output_tokens: 15, query_input_tokens: 330}

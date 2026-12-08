@@ -1,0 +1,59 @@
+# Step 2b design: the same search results of Step 2, measured by MEANING instead of by exact sentence.
+# Written BEFORE the run (2026-11-23). Do not change after seeing numbers.
+step: step2b_semantic
+question: "Does the search bring back the INFORMATION the expert marked, even when it sits in another sentence?"
+why: >-
+  Step 2 counted the expert's sentences exactly. That count misses evidence that the search brought back from
+  another place (for example the abstract repeats a sentence of the methods). The supervisor asked for a
+  measure by meaning. Das et al. (TOSEM 2026), the paper our architecture comes from, measured its search with
+  RAGAS (context precision and context recall), which judges by meaning with a language model.
+
+method: >-
+  RAGAS context recall (Es et al., EACL 2024 demo; used by Das et al., TOSEM 2026, Section 6.1). The reference
+  is the expert's evidence (section titles removed, as in Step 2), one statement per sentence. For each
+  statement a judge model decides whether its information can be found in the sentences the search returned.
+  Score of a question = statements found / statements. A statement whose sentence was returned word for word
+  is found by definition and is not sent to the judge (cheaper, and the judge cannot get it wrong). The
+  judge also names the returned sentence that carries the information, so we can see WHERE it was found.
+
+# what is measured: the saved search results of Step 2 (nothing is searched again)
+reads_from: step2_search
+sample: dev_sample
+datasets: [medical, legal]
+
+judge:
+  model: deepseek                 # the arbiter of the system, the largest of the three, temperature 0
+  spec: {max_concurrency: 16}     # more parallel calls than the default 8 (only speed)
+  prompt: context_recall          # prompts/context_recall.txt
+  max_tokens: 1500
+
+# what this step can and cannot say
+role: >-
+  A FILTER, like Step 2: it orders the search methods. It is fairer than the exact count because the same
+  information in another sentence is counted as found. It still does not score the answer; the answer was
+  scored in Step 3 and in the final test.
+known_limits:
+  - "The judge is a language model and can be wrong. Checked two ways: (1) in the pilot it is also asked about
+     sentences that were returned word for word, where the right verdict is known to be yes; (2) a person checks
+     a random sample of its verdicts by hand (sheet 'manual check')."
+  - "Some expert labels are doubtful. This affects every method alike."
+
+main_metric: semantic_recall
+also_reported: [exact_recall, found_elsewhere, where_found]
+score_of_a_method: "mean over the three writers, on the same questions"
+confidence: {level: 0.95, n_boot: 2000, resample: clusters}   # the unit is the clinical trial in medical, the contract in legal
+
+selection_rule: >-
+  The same rule as Step 2, with semantic recall in place of the exact count. Decided only when the three
+  writers are complete in both datasets. Score of a method in a dataset = mean semantic recall over the three
+  writers. A method qualifies when it is not worse than the v1.0 search in either dataset (the 95% interval
+  of the paired difference is not entirely below zero). Qualifying methods are ordered by the sum of their
+  ranks in the two datasets; on a tie the earlier method wins (fewer changes). The best TWO are the
+  candidates. Step 2's recorded decision is NOT overwritten: this step is recorded next to it, together with
+  whether the two measures agree on the order. For the redo of the experiments, this ranking is the filter.
+
+pilot_docs: 2                     # documents per dataset in the small first run
+pilot_judges_exact_hits: true     # pilot only: also ask about word-for-word sentences (checks the judge)
+manual_check_size: 60             # verdicts a person checks by hand (half found, half not found)
+cost_cap_usd: 25                  # the run stops by itself when this step has spent this much
+assumed_tokens: {prompt: 260, per_context_sentence: 32, per_statement_in: 35, per_statement_out: 45}

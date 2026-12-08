@@ -1,0 +1,87 @@
+# ============================================================
+# base.yaml — every setting that controls the experiments (v1.1).
+# No number is written inside the code: change it here, and every
+# run saves a copy of this file next to its results.
+# ============================================================
+
+# ---------- models ----------
+# backend: "openai" = any OpenAI-compatible API (DeepInfra, Gemini, OpenRouter ...)
+#          "mock"   = fake model, only for testing the pipeline (no cost)
+models:
+  qwen:                                   # agent A
+    backend: openai
+    model: Qwen/Qwen3.8-27B               # exact id (checked 2026-11-06)
+    base_url: https://api.deepinfra.com/v1/openai
+    api_key_env: DEEPINFRA_API_KEY
+    max_concurrency: 16
+    # thinking OFF for every model (same setting for all; reasoning tokens would multiply the cost)
+    extra_body: {chat_template_kwargs: {enable_thinking: false}}
+    price_per_m: {input: 0.20, output: 2.50}   # USD per 1M tokens, DeepInfra list price
+  glimmer:                                # agent B
+    backend: openai
+    model: meta-models/Muse-Glimmer-30B   # exact id (checked 2026-11-06)
+    base_url: https://api.deepinfra.com/v1/openai
+    api_key_env: DEEPINFRA_API_KEY
+    max_concurrency: 16
+    # Glimmer has NO non-reasoning mode: reasoning is set in the system prompt, lowest = "low".
+    # Its reasoning tokens are output tokens -> it needs a larger max_tokens, and they are counted in the cost.
+    system_prefix: "Reasoning strength: low"
+    max_tokens: 2000
+    extra_body: {}
+    price_per_m: {input: 0.30, output: 1.20}
+  deepseek:                               # arbiter (judge) — third family, larger than both agents
+    backend: openai
+    model: deepseek-ai/DeepSeek-V4.1-Flash-1017   # dated id = pinned version (checked 2026-11-06)
+    base_url: https://api.deepinfra.com/v1/openai
+    api_key_env: DEEPINFRA_API_KEY
+    max_concurrency: 8
+    max_tokens: 2000                      # room in case it reasons before answering
+    extra_body: {}
+    price_per_m: {input: 0.20, output: 0.60}
+  # Gemini (free tier) was the first choice, but its daily quota ran out during the pilot (2026-11-06).
+  # gemini:
+  #   backend: openai
+  #   model: gemini-3.6-flash
+  #   base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+  #   api_key_env: GEMINI_API_KEY
+  #   send_seed: false
+  #   max_tokens: 2000
+  #   price_per_m: {input: 0.0, output: 0.0}
+
+prices_checked_on: "2026-11-06"           # update on the day of the real run
+
+agents: [qwen, glimmer]                   # agent A, agent B (order matters only for naming)
+arbiter: deepseek
+best_single: qwen                         # decided after the pilot (the stronger agent in Stage A)
+
+# ---------- generation ----------
+temperature: 0.0
+seed: 42
+max_output_tokens: 400                    # answers are short (5 lines)
+
+# ---------- retrieval ----------
+# These defaults are the v1.0 search. The search tests (configs/retrieval_tests.yaml, decision 7)
+# try other values on the train split; the winner is written here before any paid run.
+retrieval:
+  kind: bge                               # bge | tfidf (tfidf = no download, only for tests)
+  embed_model: BAAI/bge-large-en-v1.5     # same model as Das et al., TOSEM 2026
+  unit: chunk                             # chunk = pieces of `chunk_size` sentences | sentence = one sentence per piece
+  chunk_size: 4                           # sentences (or spans) per chunk, never across a section
+  keyword_search: false                   # true = add keyword search (BM25) and fuse it with meaning search
+  rrf_k: 60                               # constant of the fusion (reciprocal rank fusion)
+  mmr_lambda: null                        # 0..1 = avoid near-duplicate candidates (MMR); null = off
+  k_candidates: 20                        # pieces kept by the first search
+  use_rerank: true
+  rerank_model: BAAI/bge-reranker-base
+  top_k: 8                                # pieces kept after re-ranking
+  neighbors: 0                            # sentences returned before and after each kept piece (same section)
+  max_units: null                         # never show more than this many sentences (null = no limit)
+  section_in_text: false                  # true = the section title is searched together with the text
+
+# ---------- agents ----------
+research_rounds: 1                        # 3b and 5: one extra search
+revision_rounds: 1                        # 4 and 5: one revision round, then the arbiter
+
+# ---------- running ----------
+concurrency: 16                           # tasks processed in parallel
+sync_every: 50                            # copy results to Drive every N tasks

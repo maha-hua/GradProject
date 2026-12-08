@@ -1,0 +1,7 @@
+
+REVISION
+You previously answered: {own_answer} (evidence: {own_cited}).
+Another agent analysed the SAME item and answered: {other_answer} (evidence: {other_cited}).
+Other agent's rationale: {other_rationale}
+The TEXT above contains the passages found by both agents{research_note}.
+Re-evaluate carefully. Keep your answer if the TEXT supports it, or change it if the other answer is better supported.

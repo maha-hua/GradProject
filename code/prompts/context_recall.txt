@@ -1,0 +1,19 @@
+You check whether a search found the information an expert marked as evidence.
+The method follows RAGAS context recall: each reference statement is classified as found or not found in the context.
+
+QUESTION
+{question}
+
+CONTEXT (the sentences the search returned)
+{context}
+
+REFERENCE STATEMENTS (the evidence the expert marked)
+{statements}
+
+For EACH reference statement decide: can its information be found in the CONTEXT?
+- found = 1 when the CONTEXT states the same information, even in different words or in another part of the document.
+- found = 0 when the information is missing, only partly there, or different (another number, another group, another time).
+- Use only the CONTEXT. Do not use your own knowledge.
+
+Write one line per statement, in this exact format, and nothing else:
+E<number> | <1 or 0> | <the [S..] id in the CONTEXT that carries it, or none> | <a short reason>

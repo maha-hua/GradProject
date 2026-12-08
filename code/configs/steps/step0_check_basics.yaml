@@ -1,0 +1,9 @@
+# Step 0 design: is the base sound?   (free: saved v1.0 results only, no model calls)
+step: step0_check_basics
+question: "Does the v1.1 code compute the same numbers as v1.0 on the saved v1.0 results?"
+sample: "saved v1.0 answers, test and validation, both datasets"
+method:
+  - "Re-evaluate every saved v1.0 run with the v1.1 code and compare with the numbers v1.0 stored."
+  - "Check the conditional-question rule against the expert answers (train and validation)."
+  - "Apply the two fixed rules to the saved answers; report every metric and the cost."
+pass_rule: "Zero different numbers. Step 1 does not start otherwise."

@@ -1,0 +1,18 @@
+# ContractNLI (Koreeda & Manning, 2021) — official Stanford release
+dataset: legal
+data_dir: data/legal            # relative to SHARED root (GradProject-shared)
+files:
+  train: train.json
+  valid: dev.json               # the official dev split = our validation split
+  test: test.json
+unit_name: span
+
+domain:
+  persona: >-
+    You are an expert contract reviewer specialising in non-disclosure agreements (NDAs).
+    Your job is to decide whether a contract entails, contradicts, or does not mention a given statement.
+  general_instruction: >-
+    Decide the relation between the contract and the STATEMENT. Choose "Entailment" if the contract
+    supports the statement, "Contradiction" if the contract states the opposite, and "NotMentioned"
+    if the contract does not address it. Rely solely on the provided text. Do not include any numbers
+    that are not part of the OPTIONS.

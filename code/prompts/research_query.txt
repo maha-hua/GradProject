@@ -1,0 +1,14 @@
+You answered the checklist question below, but the evidence you had may be incomplete.
+
+QUESTION
+{question}
+
+YOUR PREVIOUS ANSWER: {answer}
+YOUR RATIONALE: {rationale}
+WHAT WAS MISSING: {missing}
+{other_view}
+Write ONE new SEARCH QUERY to find the missing information in the {doc_type}.
+Look for something different from what you already saw.
+
+Reply with exactly one line:
+Query: <your search query>
