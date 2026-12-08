@@ -1,0 +1,22 @@
+# Copies this repository to the Hugging Face Space after every push to main, so the online demo
+# always runs the code on GitHub. Needs, in GitHub: Settings -> Secrets and variables -> Actions
+#   secret   HF_TOKEN   a Hugging Face token with "write" access
+#   variable HF_SPACE   the Space, as <hf user>/<space name>, e.g. raneem/checklist-verifier
+name: Sync to Hugging Face Space
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  sync:
+    if: ${{ vars.HF_SPACE != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Push to the Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE: ${{ vars.HF_SPACE }}
+        run: git push --force "https://user:${HF_TOKEN}@huggingface.co/spaces/${HF_SPACE}" HEAD:main

@@ -1,3 +1,13 @@
+---
+title: Checklist Verifier
+emoji: ✅
+colorFrom: indigo
+colorTo: blue
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # Checklist verification with retrieval and LLM agents
 
 Graduation project, University of Jeddah. A system that checks whether a document reports each item of a
