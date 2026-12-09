@@ -1,7 +1,7 @@
 # Copies this repository to the Hugging Face Space after every push to main, so the online demo
 # always runs the code on GitHub. Needs, in GitHub: Settings -> Secrets and variables -> Actions
 #   secret   HF_TOKEN   a Hugging Face token with "write" access
-#   variable HF_SPACE   the Space, as <hf user>/<space name>, e.g. raneem/checklist-verifier
+#   variable HF_SPACE   the Space, as <hf user>/<space name>, e.g. uj-checklist-team/checklist-verifier
 name: Sync to Hugging Face Space
 on:
   push:
@@ -22,6 +22,8 @@ jobs:
           HF_SPACE: ${{ vars.HF_SPACE }}
         run: |
           pip install --quiet "huggingface_hub>=0.25"
+          # the Space reads its settings from the top of README.md
+          { sed '/^#/d' demo/space_header.yml; echo; cat README.md; } > README.space && mv README.space README.md
           python - <<'PY'
           import os
           from huggingface_hub import HfApi

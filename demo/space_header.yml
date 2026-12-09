@@ -1,0 +1,11 @@
+# Hugging Face Space settings. The sync workflow puts these lines at the top of README.md
+# on the Space only, so the GitHub page stays clean.
+---
+title: Checklist Verifier
+emoji: ✅
+colorFrom: indigo
+colorTo: blue
+sdk: docker
+app_port: 7860
+pinned: false
+---
