@@ -48,7 +48,13 @@ h1{font-size:44px;line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;font-we
 .mcard strong{display:block;font-weight:600}
 .mcard span{color:var(--muted);font-size:13px}
 .mcard:disabled{opacity:.45;cursor:not-allowed}
-.more{margin-top:10px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+#m-input{cursor:pointer}
+.menu li.grp{background:#f7f8fd;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:default;padding:8px 16px}
+.menu li.off{opacity:.45;cursor:not-allowed}
+.mrow{display:flex;flex-direction:column;flex:1}
+.mrow small{color:var(--muted);font-size:12.5px}
+.mdef{color:var(--orange);font-size:11px;font-weight:700;letter-spacing:.06em;margin-left:6px}
+.mnum{margin-left:auto;text-align:right;color:var(--muted);font-size:12.5px;white-space:nowrap}
 .hint{color:var(--muted);font-size:13px;margin:10px 0 0}
 aside{position:sticky;top:20px}
 .run-card{background:var(--navy);color:#fff;border-radius:var(--radius);padding:24px}
