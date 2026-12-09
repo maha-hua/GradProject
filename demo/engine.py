@@ -211,7 +211,9 @@ class Engine:
                 num = it.item_id.replace("nda-", "")
                 text = short.get(it.item_id) or it.question
             out.append({"id": it.item_id, "num": num, "text": text, "full": it.question,
-                        "options": list(it.options)})
+                        "options": list(it.options),
+                        "parents": [{"id": p.item.item_id, "num": rules.number_of(p.item.question)}
+                                    for p in self._parents(ds, t)]})
         return out
 
     def _legal_short(self):
@@ -329,7 +331,10 @@ class Engine:
         return [t for t in self._tasks[ds].values()
                 if t.doc.doc_id == task.doc.doc_id and rules.number_of(t.item.question) in want]
 
-    def run(self, ds, doc_id, item_id, key, stage=lambda text: None):
+    def run(self, ds, doc_id, item_id, key, stage=lambda text: None, known=None):
+        """known: {parent item_id: (answer, cited uids)} = answers of parent questions already given on this
+        document by this system (from the history); they are used for rule B instead of asking again."""
+        known = known or {}
         if key not in self.S["systems"]:
             raise ValueError(f"unknown system {key}")
         if not self.available(key):
@@ -348,10 +353,18 @@ class Engine:
         ctx.retriever.prepare([task.doc])
         t_doc = time.time() - t0
         parents = self._parents(ds, task)
-        stage("Searching the document and asking the model" + (" (and its parent question, for rule B)" if parents else ""))
+        ask = [t for t in parents if t.item.item_id not in known]
+        stage("Searching the document and asking the model" + (" (and its parent question, for rule B)" if ask else ""))
         done = {}
-        for t in parents + [task]:
-            done[t.key] = self._answer(ctx, t, key)
+        for t in parents:
+            if t.item.item_id in known:
+                ans, cited = known[t.item.item_id]
+                done[t.key] = ({"doc_id": doc_id, "item_id": t.item.item_id, "final_answer": ans,
+                                "cited_units": list(cited), "path": "saved", "trace": {}, "cost_usd": 0.0,
+                                "in_tokens": 0, "out_tokens": 0, "n_calls": 0}, {})
+            else:
+                done[t.key] = self._answer(ctx, t, key)
+        done[task.key] = self._answer(ctx, task, key)
         recs = [r for r, _ in done.values()]
         by_key = {t.key: t for t in parents + [task]}
         ruled = {f"{r['doc_id']}|{r['item_id']}": r for r in rules.apply_rules(ds, ctx.loader, by_key, recs)}
@@ -383,8 +396,8 @@ class Engine:
                       "rationale": rationale, "path": PATH_LABEL.get(r["path"], r["path"]),
                       "rule": r.get("rule", ""), "before_rules": fmt(item, r.get("answer_before_rules")),
                       "agents": agents,
-                      "parents": [{"question": t.item.question,
-                                   "answer": fmt(t.item, ruled[t.key]["final_answer"])} for t in parents]},
+                      "parents": [{"question": t.item.question, "answer": fmt(t.item, ruled[t.key]["final_answer"]),
+                                   "saved": t.item.item_id in known} for t in parents]},
             "expert": {"answer": gold, "answer_text": fmt(item, gold),
                        "evidence": [{"uid": u, "text": units[u].text, "in_model": u in cited} for u in gold_u]},
             "compare": {"same_answer": same(r["final_answer"], gold), "expert_sentences": len(gold_u),
@@ -392,7 +405,7 @@ class Engine:
             "cost": {"usd": round(cost, 6), "in_tokens": tin, "out_tokens": tout, "calls": calls,
                      "seconds": round(time.time() - t0, 1), "seconds_reading_document": round(t_doc, 1),
                      "spent_since_start": round(self.spent, 6),
-                     "extra_questions_for_rule_b": len(parents)},
+                     "extra_questions_for_rule_b": len(ask)},
             "mock": self.mock,
         }
 

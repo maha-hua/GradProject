@@ -57,8 +57,35 @@ combo($("#doc-combo"), {
 combo($("#q-combo"), {
   items: () => state.questions, text: (q) => q.num + " " + q.text, empty: "No question",
   render: (q) => `<b>${esc(q.num)}</b><span>${esc(q.text)}</span>`,
-  onPick: (q) => { state.q = q; $("#q-input").value = `${q.num} · ${q.text}`; refresh(); },
+  onPick: (q) => pickQuestion(q),
 });
+
+// A conditional question ('2b. [If 2a=Yes]') needs the answer of its parent for fixed rule B.
+// The parent must be asked first, on the same document with the same model; its saved answer is then used.
+function savedAnswer(itemId) {
+  return state.history.find((h) => h.dataset === state.ds && h.doc_id === state.doc.id &&
+                                   h.system === state.system && h.item_id === itemId);
+}
+
+function pickQuestion(q, note = "") {
+  state.q = q;
+  const missing = (q.parents || []).filter((p) => !savedAnswer(p.id));
+  if (missing.length) {
+    const p = state.questions.find((x) => x.id === missing[0].id);
+    const names = q.parents.map((x) => x.num).join(", ");
+    return pickQuestion(p, `${q.num} depends on ${names} (fixed rule B). Ask ${p.num} first with this model, ` +
+                           `then ${q.num} can be asked. The question was switched to ${p.num}.`);
+  }
+  $("#q-input").value = `${q.num} · ${q.text}`;
+  const el = $("#q-note");
+  if (note) { el.textContent = "⚠ " + note; el.className = "qnote"; el.hidden = false; }
+  else if ((q.parents || []).length) {
+    const saved = q.parents.map((p) => `${p.num} = ${savedAnswer(p.id).model.answer_text}`).join(", ");
+    el.textContent = `✓ ${q.num} depends on ${q.parents.map((p) => p.num).join(", ")}. The saved answer (${saved}) is used for fixed rule B, at no extra cost.`;
+    el.className = "qnote ok"; el.hidden = false;
+  } else el.hidden = true;
+  refresh();
+}
 
 combo($("#m-combo"), {
   items: () => modelItems(), text: (s) => s.label, empty: "No model", ok: (s) => s.available,
@@ -68,7 +95,7 @@ combo($("#m-combo"), {
     return `<span class="mrow"><span>${esc(s.label)}${s.key === m.default_system ? '<span class="mdef">DEFAULT</span>' : ""}</span>
             <small>${esc(s.sub)}${s.available ? "" : " · no API key on the server"}</small></span><span class="mnum">${num}</span>`;
   },
-  onPick: (s) => { state.system = s.key; drawModels(); refresh(); },
+  onPick: (s) => { state.system = s.key; drawModels(); if (state.q) pickQuestion(state.q); else refresh(); },
 });
 
 function modelItems() {
@@ -96,7 +123,7 @@ async function pickDataset(ds) {
   state.ds = ds; state.doc = null; state.q = null; state.questions = [];
   state.system = dsMeta().default_system;
   document.querySelectorAll("#datasets button").forEach((b) => b.classList.toggle("on", b.dataset.ds === ds));
-  $("#doc-input").value = ""; $("#q-input").value = ""; $("#q-input").disabled = true;
+  $("#doc-input").value = ""; $("#q-input").value = ""; $("#q-input").disabled = true; $("#q-note").hidden = true;
   $("#q-input").placeholder = "Pick a document first";
   drawModels(); refresh();
   state.docs = await api("/api/documents/" + ds);
@@ -106,7 +133,7 @@ async function pickDataset(ds) {
 async function pickDoc(d) {
   state.doc = d; state.q = null;
   $("#doc-input").value = d.label;
-  $("#q-input").value = ""; $("#q-input").disabled = true; refresh();
+  $("#q-input").value = ""; $("#q-input").disabled = true; $("#q-note").hidden = true; refresh();
   state.questions = await api(`/api/questions/${state.ds}/${encodeURIComponent(d.id)}`);
   $("#q-input").disabled = false;
   $("#q-input").placeholder = `Search ${state.questions.length} questions…`;
@@ -194,7 +221,7 @@ function drawAnswer(r) {
   $("#a-expert-ev").innerHTML = evidence(r.expert.evidence, "expert");
   let h = `<p><b>Rationale:</b> ${esc(r.model.rationale || "none")}</p><p><b>How it was decided:</b> ${esc(r.model.path)}</p>`;
   if (r.model.rule) h += `<p><b>Fixed rule applied:</b> ${esc(r.model.rule)} (the model answered: ${esc(r.model.before_rules)})</p>`;
-  for (const p of r.model.parents) h += `<p><b>Parent question answered for rule B:</b> ${esc(p.question)} → ${esc(p.answer)}</p>`;
+  for (const p of r.model.parents) h += `<p><b>Parent question (fixed rule B)${p.saved ? ", saved answer" : ", answered now"}:</b> ${esc(p.question)} → ${esc(p.answer)}</p>`;
   for (const [name, a] of Object.entries(r.model.agents)) {
     if (name === "arbiter") { h += `<div class="agent"><b>Arbiter (${esc(a.model)}):</b> ${esc(a.rationale || "")}</div>`; continue; }
     h += `<div class="agent"><b>${esc(name)}</b> searched for “${esc(a.query)}” and answered <b>${esc(a.answer_text)}</b>. ${esc(a.rationale || "")}`;

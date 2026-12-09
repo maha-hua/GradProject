@@ -73,8 +73,12 @@ def create_app(mock=False):
 
     def work(job, req):
         try:
+            known = {}
+            for h in reversed(history.list()):            # oldest first, so the newest answer wins
+                if (h.get("dataset"), h.get("doc_id"), h.get("system")) == (req.dataset, req.doc_id, req.system):
+                    known[h["item_id"]] = (h["model"]["answer"], [e["uid"] for e in h["model"]["evidence"]])
             r = engine.run(req.dataset, req.doc_id, req.item_id, req.system,
-                           stage=lambda text: job.update(stage=text))
+                           stage=lambda text: job.update(stage=text), known=known)
             doc_label, q_num = label_of(req.dataset, req.doc_id, req.item_id)
             job["result"] = history.add(dict(r, id=job["id"], doc_label=doc_label, q_num=q_num))
             job["status"] = "done"
