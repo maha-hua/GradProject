@@ -1,13 +1,3 @@
----
-title: Checklist Verifier
-emoji: ✅
-colorFrom: indigo
-colorTo: blue
-sdk: docker
-app_port: 7860
-pinned: false
----
-
 # Checklist verification with retrieval and LLM agents
 
 Graduation project, University of Jeddah. A system that checks whether a document reports each item of a
@@ -15,9 +5,12 @@ checklist, and returns the answer with the sentences it relied on. Tested on two
 clinical-trial papers (SPIRIT-CONSORT-ELM) and non-disclosure agreements (ContractNLI).
 
 ```
-code/    the research code: data loaders, search, agents, experiments, evaluation (see code/README.md)
-demo/    the demo page: one question on one test document, live, next to the expert's answer (see demo/README.md)
+code/              the research code: data loaders, search, agents, experiments, evaluation (see code/README.md)
+code/notebooks/    one notebook per step of the experiments, with their saved outputs and plots
+demo/              the demo page: one question on one test document, live, next to the expert's answer (see demo/README.md)
 ```
+
+Online demo: https://huggingface.co/spaces/uj-checklist-team/checklist-verifier
 
 Run the demo without any key or cost:
 
