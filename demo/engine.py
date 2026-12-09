@@ -231,9 +231,10 @@ class Engine:
     def systems(self, ds):
         out = []
         for key, s in self.S["systems"].items():
-            score, cents = self.S["measured"][ds].get(key, [None, None])
+            m = self.S["measured"][ds].get(key, {})
             out.append({"key": key, "label": s["label"], "sub": s["sub"], "kind": s["kind"], "exp": s["exp"],
-                        "test_score": score, "cents_per_question": cents, "available": self.available(key)})
+                        "test_f1": m.get("f1"), "test_accuracy": m.get("accuracy"),
+                        "usd_per_question": m.get("usd"), "available": self.available(key)})
         return out
 
     def _retriever(self, ds):
