@@ -33,6 +33,7 @@ question first, because fixed rule B needs the parent's answer. Its cost is incl
 demo/
 ├── server.py        the web server and its small API
 ├── engine.py        answers one question with the code of the final test
+├── history.py       the request history, shared by everyone, kept in a private Hugging Face dataset
 ├── systems.yaml     every setting: systems, defaults, measured scores, spending limit
 ├── build_pack.py    builds data/ (the test split only) from the full datasets
 ├── build_index.py   builds data/index/: the search embeddings of every test document, made once
@@ -59,6 +60,11 @@ Speed: the search embeds a whole document before its first question, which takes
 question only pays for its own search and model calls. Run `python demo/build_index.py` again after any change
 to the data or the search settings; a document without a matching file is embedded live, as before.
 `/api/status` shows what the server measured at start.
+
+The request history (page 3) is the same for everyone who opens the page. With a Hugging Face token in the
+secret `HF_TOKEN`, it is also kept in the private dataset `<space owner>/checklist-verifier-history` (or the
+repository named in the variable `HISTORY_REPO`), so it survives a restart. Without a token it lasts until the
+server restarts. `/api/status` says which.
 
 The server stops answering once it has spent `spend_cap_usd` (in `systems.yaml`) since it started.
 

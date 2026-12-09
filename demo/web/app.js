@@ -152,8 +152,8 @@ $("#run").addEventListener("click", async () => {
     }
     if (j.status === "error") throw new Error(j.error);
     const r = j.result;
-    r.docLabel = state.doc.label; r.qNum = state.q.num; r.time = new Date();
-    state.last = r; state.history.unshift(r);
+    state.last = r;
+    await loadHistory();
     drawAnswer(r); drawCost();
     $('.steps button[data-page="answer"]').disabled = false;
     $("#run-status").textContent = "";
@@ -179,10 +179,10 @@ function evidence(list, side) {
 
 function drawAnswer(r) {
   const c = r.compare;
-  $("#a-chips").innerHTML = [r.dataset === "medical" ? "Medical" : "Legal", r.docLabel, r.system_label]
+  $("#a-chips").innerHTML = [r.dataset === "medical" ? "Medical" : "Legal", r.doc_label, r.system_label]
     .map((t) => `<span class="chip">${esc(t)}</span>`).join("");
   const qtext = r.question.replace(/^\s*\w+\.\s*/, "").replace(/^\[(Both|Protocol|Results)\]\s*/, "");
-  $("#a-title").innerHTML = `<span class="num">${esc(r.qNum)}</span> · ${esc(qtext)}`;
+  $("#a-title").innerHTML = `<span class="num">${esc(r.q_num)}</span> · ${esc(qtext)}`;
   const found = `${c.expert_sentences_found} of ${c.expert_sentences} expert sentences found`;
   $("#a-verdict").innerHTML = c.same_answer
     ? `<span class="ic ok">✓</span><span><b>Matches the expert</b><small>Same answer · ${found}</small></span>`
@@ -206,30 +206,50 @@ function drawAnswer(r) {
 
 $("#again").addEventListener("click", () => { show("setup"); $("#q-input").focus(); });
 $("#to-cost").addEventListener("click", () => show("cost"));
+document.querySelector('.steps button[data-page="cost"]').addEventListener("click", loadHistory);
 $("#new").addEventListener("click", () => show("setup"));
 
 // ------------------------------------------------------------------ cost & history
+// the history is kept on the server: everyone who opens the link sees the same list
+const when = (x) => new Date(x.saved_at);
+async function loadHistory() {
+  try { state.history = await api("/api/history"); } catch (e) { /* keep what we have */ }
+  drawCost();
+}
+
 function drawCost() {
-  const h = state.history, r = state.last;
-  $("#c-this").textContent = money(r.cost.usd, 4);
-  $("#c-tokens").textContent = `${r.cost.in_tokens} input · ${r.cost.out_tokens} output tokens · ${r.cost.calls} calls · ${r.cost.seconds} s`;
+  const h = state.history, r = state.last || h[0];
+  if (r) {
+    $("#c-this-label").textContent = state.last ? "This question" : "Last question";
+    $("#c-this").textContent = money(r.cost.usd, 4);
+    $("#c-tokens").textContent = `${r.cost.in_tokens} input · ${r.cost.out_tokens} output tokens · ${r.cost.calls} calls · ${r.cost.seconds} s`;
+  }
   $("#c-spent").textContent = money(h.reduce((a, x) => a + x.cost.usd, 0), 4);
   $("#c-n").textContent = h.length;
   $("#c-match").textContent = `${h.filter((x) => x.compare.same_answer).length} match`;
   $("#hist-empty").hidden = h.length > 0;
-  $("#hist").innerHTML = h.map((x, i) => `<tr class="${i === 0 ? "now" : ""}">
-      <td>${i === 0 ? '<span class="badge">NOW</span>' : ""}${x.time.toLocaleTimeString()}</td>
-      <td>${esc(x.docLabel)}</td><td><b>${esc(x.qNum)}</b></td><td>${esc(x.system_label)}</td>
+  const now = state.last && state.last.id;
+  $("#hist").innerHTML = h.map((x, i) => `<tr data-i="${i}" class="${x.id === now ? "now" : ""}" title="Open this answer">
+      <td>${x.id === now ? '<span class="badge">NOW</span>' : ""}${when(x).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}</td>
+      <td>${esc(x.doc_label)}</td><td><b>${esc(x.q_num)}</b></td><td>${esc(x.system_label)}</td>
       <td><b>${esc(x.model.answer_text)}</b></td>
       <td>${x.compare.same_answer ? '<span class="match">✓ Match</span>' : `<span class="nomatch">✗ Expert: ${esc(x.expert.answer_text)}</span>`}</td>
       <td class="r">${money(x.cost.usd, 5)}</td></tr>`).join("");
 }
 
+$("#hist").addEventListener("click", (e) => {
+  const tr = e.target.closest("tr[data-i]");
+  if (!tr) return;
+  drawAnswer(state.history[+tr.dataset.i]);
+  $('.steps button[data-page="answer"]').disabled = false;
+  show("answer");
+});
+
 $("#export").addEventListener("click", () => {
   const head = ["time", "dataset", "document", "question", "question_text", "system", "model_answer", "model_evidence",
                 "expert_answer", "expert_evidence", "same_answer", "expert_sentences_found", "cost_usd", "in_tokens", "out_tokens", "calls", "seconds"];
   const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-  const rows = state.history.map((x) => [x.time.toISOString(), x.dataset, x.docLabel, x.qNum, x.question, x.system_label,
+  const rows = state.history.map((x) => [x.saved_at, x.dataset, x.doc_label, x.q_num, x.question, x.system_label,
     x.model.answer_text, x.model.evidence.map((e) => "S" + e.uid).join(" "), x.expert.answer_text,
     x.expert.evidence.map((e) => "S" + e.uid).join(" "), x.compare.same_answer,
     `${x.compare.expert_sentences_found}/${x.compare.expert_sentences}`, x.cost.usd, x.cost.in_tokens, x.cost.out_tokens, x.cost.calls, x.cost.seconds].map(q).join(","));
@@ -238,4 +258,4 @@ $("#export").addEventListener("click", () => {
   a.click();
 });
 
-init().catch((e) => ($("#run-status").textContent = "⚠ " + e.message));
+init().then(loadHistory).catch((e) => ($("#run-status").textContent = "⚠ " + e.message));

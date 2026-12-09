@@ -22,6 +22,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from engine import Engine
+from history import History
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.join(HERE, "web")
@@ -36,7 +37,16 @@ class RunRequest(BaseModel):
 
 def create_app(mock=False):
     engine = Engine(mock=mock)
+    history = History()
     app = FastAPI(title="Checklist Verifier")
+    labels = {}
+
+    def label_of(ds, doc_id, item_id):
+        """What the history table shows: 'Trial 2 · Protocol', '2a'."""
+        if ds not in labels:
+            labels[ds] = {d["id"]: d["label"] for d in engine.documents(ds)}
+        q = next((q for q in engine.questions(ds, doc_id) if q["id"] == item_id), {})
+        return labels[ds].get(doc_id, doc_id), q.get("num", item_id)
 
     def check(ds):
         if ds not in engine.S["datasets"]:
@@ -63,8 +73,10 @@ def create_app(mock=False):
 
     def work(job, req):
         try:
-            job["result"] = engine.run(req.dataset, req.doc_id, req.item_id, req.system,
-                                       stage=lambda text: job.update(stage=text))
+            r = engine.run(req.dataset, req.doc_id, req.item_id, req.system,
+                           stage=lambda text: job.update(stage=text))
+            doc_label, q_num = label_of(req.dataset, req.doc_id, req.item_id)
+            job["result"] = history.add(dict(r, id=job["id"], doc_label=doc_label, q_num=q_num))
             job["status"] = "done"
         except (KeyError, ValueError, PermissionError) as e:
             job.update(status="error", error=str(e))
@@ -78,8 +90,8 @@ def create_app(mock=False):
             raise HTTPException(400, f"unknown system {req.system}")
         for k in [k for k, j in jobs.items() if time.time() - j["started"] > 3600]:
             jobs.pop(k, None)                 # forget runs older than an hour
-        job = {"status": "running", "stage": "Starting", "started": time.time()}
         jid = uuid.uuid4().hex
+        job = {"id": jid, "status": "running", "stage": "Starting", "started": time.time()}
         jobs[jid] = job
         threading.Thread(target=work, args=(job, req), daemon=True).start()
         return {"job": jid}
@@ -91,9 +103,14 @@ def create_app(mock=False):
             raise HTTPException(404, "unknown run (the server may have restarted)")
         return {k: v for k, v in j.items() if k != "started"} | {"seconds": round(time.time() - j["started"])}
 
+    @app.get("/api/history")
+    def get_history():
+        return history.list()
+
     @app.get("/api/status")
     def status():
-        return {"speed": engine.speed, "documents_ready": engine.warm, "spent_usd": round(engine.spent, 6)}
+        return {"speed": engine.speed, "documents_ready": engine.warm, "spent_usd": round(engine.spent, 6),
+                "history": history.status, "history_items": len(history.items)}
 
     @app.get("/")
     def index():
