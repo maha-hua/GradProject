@@ -129,3 +129,4 @@ tr.now{background:#fff6ef}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:s 0.8s linear infinite;vertical-align:-2px;margin-right:6px}
 @keyframes s{to{transform:rotate(360deg)}}
 @media (max-width:900px){.grid,.pair,.stats{grid-template-columns:1fr}.models{grid-template-columns:1fr}aside{position:static}h1{font-size:34px}.wrap{padding:20px}}
+#hist tr{cursor:pointer}#hist tr:hover{background:#f7f8fd}
