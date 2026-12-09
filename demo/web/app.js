@@ -4,7 +4,7 @@ const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 const money = (usd, d = 4) => "$" + Number(usd || 0).toFixed(d);
 
 const state = { meta: null, ds: "medical", docs: [], doc: null, questions: [], q: null, system: null,
-                showMore: false, last: null, history: [], running: false };
+                last: null, history: [], running: false };
 
 async function api(path, body) {
   const r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" },
@@ -23,19 +23,21 @@ function show(page) {
 document.querySelectorAll(".steps button").forEach((b) => b.addEventListener("click", () => show(b.dataset.page)));
 
 // ------------------------------------------------------------------ searchable dropdown
-function combo(root, { items, render, text, onPick, empty }) {
+function combo(root, { items, render, text, onPick, empty, ok = () => true }) {
   const input = root.querySelector("input"), menu = root.querySelector(".menu");
   let list = [], act = 0;
   const draw = () => {
     const f = input.value.trim().toLowerCase();
-    list = items().filter((x) => !f || text(x).toLowerCase().includes(f)).slice(0, 300);
+    list = input.readOnly ? items() : items().filter((x) => !f || text(x).toLowerCase().includes(f)).slice(0, 300);
     act = Math.min(act, Math.max(0, list.length - 1));
-    menu.innerHTML = list.length ? list.map((x, i) => `<li data-i="${i}" class="${i === act ? "act" : ""}">${render(x)}</li>`).join("")
+    menu.innerHTML = list.length ? list.map((x, i) => x.group
+        ? `<li class="grp">${esc(x.group)}</li>`
+        : `<li data-i="${i}" class="${i === act ? "act" : ""}${ok(x) ? "" : " off"}">${render(x)}</li>`).join("")
                                  : `<li class="none">${empty}</li>`;
     menu.hidden = false;
   };
-  const pick = (i) => { if (list[i]) { onPick(list[i]); menu.hidden = true; input.blur(); } };
-  input.addEventListener("focus", () => { input.select(); draw(); });
+  const pick = (i) => { if (list[i] && !list[i].group && ok(list[i])) { onPick(list[i]); menu.hidden = true; input.blur(); } };
+  input.addEventListener("focus", () => { if (!input.readOnly) input.select(); draw(); });
   input.addEventListener("input", () => { act = 0; draw(); });
   input.addEventListener("keydown", (e) => {
     if (e.key === "ArrowDown") { act = Math.min(act + 1, list.length - 1); draw(); e.preventDefault(); }
@@ -58,6 +60,25 @@ combo($("#q-combo"), {
   onPick: (q) => { state.q = q; $("#q-input").value = `${q.num} · ${q.text}`; refresh(); },
 });
 
+combo($("#m-combo"), {
+  items: () => modelItems(), text: (s) => s.label, empty: "No model", ok: (s) => s.available,
+  render: (s) => {
+    const m = dsMeta();
+    const num = s.test_score != null ? `${m.metric} ${s.test_score.toFixed(3)}<br>${s.cents_per_question.toFixed(3)}¢ / question` : "";
+    return `<span class="mrow"><span>${esc(s.label)}${s.key === m.default_system ? '<span class="mdef">DEFAULT</span>' : ""}</span>
+            <small>${esc(s.sub)}${s.available ? "" : " · no API key on the server"}</small></span><span class="mnum">${num}</span>`;
+  },
+  onPick: (s) => { state.system = s.key; drawModels(); refresh(); },
+});
+
+function modelItems() {
+  // the default first, then single agents, then the two-agent systems
+  const m = dsMeta(), all = m.systems, def = all.find((s) => s.key === m.default_system);
+  const single = all.filter((s) => s.kind === "single" && s !== def), multi = all.filter((s) => s.kind === "multi" && s !== def);
+  return [{ group: "Default: the winner by cost against performance" }, def,
+          { group: "One agent" }, ...single, { group: "Two agents + arbiter" }, ...multi];
+}
+
 // ------------------------------------------------------------------ set up
 async function init() {
   state.meta = await api("/api/meta");
@@ -73,7 +94,7 @@ const sysOf = (k) => dsMeta().systems.find((s) => s.key === k);
 
 async function pickDataset(ds) {
   state.ds = ds; state.doc = null; state.q = null; state.questions = [];
-  state.system = dsMeta().default_system; state.showMore = false;
+  state.system = dsMeta().default_system;
   document.querySelectorAll("#datasets button").forEach((b) => b.classList.toggle("on", b.dataset.ds === ds));
   $("#doc-input").value = ""; $("#q-input").value = ""; $("#q-input").disabled = true;
   $("#q-input").placeholder = "Pick a document first";
@@ -92,25 +113,9 @@ async function pickDoc(d) {
   refresh();
 }
 
-function modelCard(s, extra = "") {
-  const on = s.key === state.system ? " on" : "";
-  return `<button class="mcard${on}" data-sys="${s.key}" ${s.available ? "" : "disabled title='No API key set on the server'"}>
-            ${extra}<strong>${esc(s.label)}</strong><span>${esc(s.sub)}</span></button>`;
-}
-
 function drawModels() {
-  const m = dsMeta(), def = sysOf(m.default_system), second = sysOf(m.second_system);
-  const inMore = ![m.default_system, m.second_system].includes(state.system);
-  $("#models").innerHTML = modelCard(def, `<small class="def">Default</small>`) + modelCard(second) +
-    `<button class="mcard${inMore ? " on" : ""}" id="more-btn"><strong>More models</strong>
-       <span>${inMore ? esc(sysOf(state.system).label) : "Glimmer, Claude, multi-agent"}</span></button>`;
-  const rest = m.systems.filter((s) => ![m.default_system, m.second_system].includes(s.key));
-  $("#more").innerHTML = rest.map((s) => modelCard(s)).join("");
-  $("#more").hidden = !state.showMore;
-  document.querySelectorAll("[data-sys]").forEach((b) => b.addEventListener("click", () => {
-    state.system = b.dataset.sys; drawModels(); refresh();
-  }));
-  $("#more-btn").addEventListener("click", () => { state.showMore = !state.showMore; $("#more").hidden = !state.showMore; });
+  const s = sysOf(state.system);
+  $("#m-input").value = s.label + (state.system === dsMeta().default_system ? "  (default)" : "");
   const other = state.ds === "medical" ? "legal documents the default is DeepSeek + RAG, searches again"
                                        : "medical documents the default is Qwen + RAG";
   $("#model-hint").textContent = `The default is the winner of the final test by cost against performance. For ${other}.`;
