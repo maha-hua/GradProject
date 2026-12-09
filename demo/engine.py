@@ -35,6 +35,7 @@ from data.base import load_dataset                                  # noqa: E402
 from evaluation import rules                                        # noqa: E402
 from experiments import stage_a                                     # noqa: E402
 from retrieval import Retriever, chunk_uids                         # noqa: E402
+from retrieval import models as search_models                      # noqa: E402
 
 PATH_LABEL = {"single": "one agent, one search", "sufficient_kept": "one agent; the first search was enough",
               "research": "one agent searched again", "agreed": "the two agents agreed",
@@ -74,7 +75,7 @@ def same(a, b):
 
 
 class Engine:
-    def __init__(self, shared=None, mock=False):
+    def __init__(self, shared=None, mock=False, warm_up=True):
         self.data_dir = shared or HERE            # the loaders read <shared>/data/medical and <shared>/data/legal
         self.mock = mock
         self.S = load_settings()
@@ -82,8 +83,83 @@ class Engine:
         self.spent = 0.0
         self.lock = threading.Lock()
         self._loaders, self._tasks, self._retrievers, self._ctx = {}, {}, {}, {}
+        self.speed = {}                                  # what the start-up check measured (shown in /api/meta)
+        self._build_lock = threading.Lock()
+        self._picked = threading.Event()                 # the re-ranker precision is chosen before any search
+        if mock:
+            self._picked.set()
+        self.warm = {}                                   # documents whose search index is ready, per dataset
         for ds in self.S["datasets"]:
             self._load(ds)
+        self.speed["saved_index_files"] = 0 if mock else self._load_saved_index()
+        if not mock and warm_up:
+            threading.Thread(target=self._warm_up, daemon=True).start()
+        elif not mock:
+            self._picked.set()
+
+    def _load_saved_index(self):
+        """The embeddings built by build_index.py, put in the search's own cache (same key: model + MD5 of the
+        texts). A document whose text or search settings changed has no matching file and is embedded live."""
+        import numpy as np
+        folder = os.path.join(self.data_dir, "data", "index")
+        if not os.path.isdir(folder):
+            return 0
+        name = load_config("medical", copy.deepcopy(self.search_ov))["retrieval"]["embed_model"]
+        n = 0
+        for f in os.listdir(folder):
+            if f.endswith(".npy"):
+                search_models._EMBEDDINGS[(name, f[:-4])] = np.load(os.path.join(folder, f))
+                n += 1
+        return n
+
+    # ------------------------------------------------------------------ speed (the demo runs on a small CPU)
+    def _pick_reranker(self):
+        """The re-ranker loads in half precision; on some CPUs that is many times slower than full precision.
+        Both give the same model; time a small batch with each and keep the faster one."""
+        import torch
+        from sentence_transformers import CrossEncoder
+        name = self.search_ov["retrieval"].get("rerank_model") or load_config("medical")["retrieval"]["rerank_model"]
+        pairs = [("funding of the trial", "The trial was funded by a national research grant. " * 6)] * 8
+        best = None
+        for label, kw in (("default", {}), ("float32", {"model_kwargs": {"dtype": torch.float32}})):
+            try:
+                m = CrossEncoder(name, **kw)
+                m.predict(pairs[:1])
+                t0 = time.time()
+                m.predict(pairs)
+                sec = time.time() - t0
+            except Exception as e:                         # keep the other one
+                self.speed[f"rerank_{label}"] = repr(e)[:120]
+                continue
+            self.speed[f"rerank_{label}_s"] = round(sec, 2)
+            if best is None or sec < best[0]:
+                best = (sec, label, m)
+        if best:
+            search_models._RERANKERS[name] = best[2]
+            self.speed["rerank_used"] = best[1]
+        self.speed["torch_threads"] = torch.get_num_threads()
+
+    def _warm_up(self):
+        """Builds the search index of every test document in the background, so a question is fast.
+        A question on a document that is not ready yet builds that one document first."""
+        try:
+            t0 = time.time()
+            try:
+                self._pick_reranker()
+            finally:
+                self._picked.set()
+            for ds in self.S["datasets"]:
+                self._retriever(ds)
+            self.speed["models_loaded_s"] = round(time.time() - t0, 1)
+            for ds in self.S["datasets"]:
+                docs = {t.doc.doc_id: t.doc for t in self._tasks[ds].values()}
+                self.warm[ds] = [0, len(docs)]
+                for d in docs.values():
+                    self._retrievers[ds].prepare([d])
+                    self.warm[ds][0] += 1
+            self.speed["all_documents_ready_s"] = round(time.time() - t0, 1)
+        except Exception as e:
+            self.speed["warm_up_error"] = repr(e)[:300]
 
     # ------------------------------------------------------------------ data
     def _load(self, ds):
@@ -159,6 +235,11 @@ class Engine:
         return out
 
     def _retriever(self, ds):
+        self._picked.wait(timeout=600)
+        with self._build_lock:
+            return self._make_retriever(ds)
+
+    def _make_retriever(self, ds):
         if ds not in self._retrievers:
             cfg = load_config(ds, copy.deepcopy(self.search_ov))
             if self.mock:
@@ -169,6 +250,7 @@ class Engine:
     def _context(self, ds, key):
         if (ds, key) in self._ctx:
             return self._ctx[(ds, key)]
+        retriever = self._retriever(ds)
         s = self.S["systems"][key]
         ov = copy.deepcopy(self.search_ov)
         claude = {k: copy.deepcopy(v) for k, v in self.S["claude_models"].items()}
@@ -184,7 +266,6 @@ class Engine:
         # only build clients for the models this system uses (a Claude key is not needed for Qwen)
         used = set(cfg["agents"]) | ({cfg["arbiter"]} if s["kind"] == "multi" else set())
         cfg["models"] = {k: v for k, v in cfg["models"].items() if k in used}
-        retriever = self._retriever(ds)
         llms = build_llms(cfg, None)                       # no cache: the demo shows the real cost
         agents = {k: Agent(k, llms[k], cfg, retriever) for k in cfg["agents"]}
         ctx = Ctx(cfg, self._loaders[ds], retriever, llms, agents, self.data_dir, "", "")
@@ -248,7 +329,7 @@ class Engine:
         return [t for t in self._tasks[ds].values()
                 if t.doc.doc_id == task.doc.doc_id and rules.number_of(t.item.question) in want]
 
-    def run(self, ds, doc_id, item_id, key):
+    def run(self, ds, doc_id, item_id, key, stage=lambda text: None):
         if key not in self.S["systems"]:
             raise ValueError(f"unknown system {key}")
         if not self.available(key):
@@ -261,9 +342,13 @@ class Engine:
         if task is None:
             raise KeyError("this question does not apply to this document")
         t0 = time.time()
+        stage("Loading the search models")
         ctx = self._context(ds, key)
+        stage("Reading the document")
         ctx.retriever.prepare([task.doc])
+        t_doc = time.time() - t0
         parents = self._parents(ds, task)
+        stage("Searching the document and asking the model" + (" (and its parent question, for rule B)" if parents else ""))
         done = {}
         for t in parents + [task]:
             done[t.key] = self._answer(ctx, t, key)
@@ -305,7 +390,8 @@ class Engine:
             "compare": {"same_answer": same(r["final_answer"], gold), "expert_sentences": len(gold_u),
                         "expert_sentences_found": len(both), "model_sentences": len(cited)},
             "cost": {"usd": round(cost, 6), "in_tokens": tin, "out_tokens": tout, "calls": calls,
-                     "seconds": round(time.time() - t0, 1), "spent_since_start": round(self.spent, 6),
+                     "seconds": round(time.time() - t0, 1), "seconds_reading_document": round(t_doc, 1),
+                     "spent_since_start": round(self.spent, 6),
                      "extra_questions_for_rule_b": len(parents)},
             "mock": self.mock,
         }

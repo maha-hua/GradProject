@@ -11,6 +11,9 @@ On Hugging Face Spaces they are set under Settings -> Variables and secrets.
 """
 import argparse
 import os
+import threading
+import time
+import uuid
 
 import uvicorn
 from fastapi import FastAPI, HTTPException
@@ -54,17 +57,43 @@ def create_app(mock=False):
         check(ds)
         return engine.questions(ds, doc_id)
 
-    @app.post("/api/run")
-    def run(req: RunRequest):                 # a plain def: FastAPI runs it in a worker thread
-        check(req.dataset)
+    # A run can take a while (the first question on a document builds its search index), longer than a web
+    # proxy waits for one request. So /api/run starts the run and returns at once; the page asks /api/job/<id>.
+    jobs = {}
+
+    def work(job, req):
         try:
-            return engine.run(req.dataset, req.doc_id, req.item_id, req.system)
-        except (KeyError, ValueError) as e:
-            raise HTTPException(400, str(e))
-        except PermissionError as e:
-            raise HTTPException(403, str(e))
+            job["result"] = engine.run(req.dataset, req.doc_id, req.item_id, req.system,
+                                       stage=lambda text: job.update(stage=text))
+            job["status"] = "done"
+        except (KeyError, ValueError, PermissionError) as e:
+            job.update(status="error", error=str(e))
         except Exception as e:                # a model or network failure: shown on the page
-            raise HTTPException(502, f"the run failed: {e!r}"[:400])
+            job.update(status="error", error=f"the run failed: {e!r}"[:400])
+
+    @app.post("/api/run")
+    def run(req: RunRequest):
+        check(req.dataset)
+        if req.system not in engine.S["systems"]:
+            raise HTTPException(400, f"unknown system {req.system}")
+        for k in [k for k, j in jobs.items() if time.time() - j["started"] > 3600]:
+            jobs.pop(k, None)                 # forget runs older than an hour
+        job = {"status": "running", "stage": "Starting", "started": time.time()}
+        jid = uuid.uuid4().hex
+        jobs[jid] = job
+        threading.Thread(target=work, args=(job, req), daemon=True).start()
+        return {"job": jid}
+
+    @app.get("/api/job/{jid}")
+    def job(jid: str):
+        j = jobs.get(jid)
+        if j is None:
+            raise HTTPException(404, "unknown run (the server may have restarted)")
+        return {k: v for k, v in j.items() if k != "started"} | {"seconds": round(time.time() - j["started"])}
+
+    @app.get("/api/status")
+    def status():
+        return {"speed": engine.speed, "documents_ready": engine.warm, "spent_usd": round(engine.spent, 6)}
 
     @app.get("/")
     def index():

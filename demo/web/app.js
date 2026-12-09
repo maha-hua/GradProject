@@ -133,10 +133,20 @@ $("#run").addEventListener("click", async () => {
   state.running = true; refresh();
   const t0 = Date.now();
   $("#run").innerHTML = `<span class="spin"></span>Running…`;
+  let stage = "Starting";
   const tick = setInterval(() => ($("#run-status").textContent =
-    `Searching the document and asking the model… ${Math.round((Date.now() - t0) / 1000)} s`), 500);
+    `${stage}… ${Math.round((Date.now() - t0) / 1000)} s`), 500);
   try {
-    const r = await api("/api/run", { dataset: state.ds, doc_id: state.doc.id, item_id: state.q.id, system: state.system });
+    const { job } = await api("/api/run", { dataset: state.ds, doc_id: state.doc.id, item_id: state.q.id, system: state.system });
+    let j;
+    for (;;) {
+      await new Promise((ok) => setTimeout(ok, 1000));
+      j = await api("/api/job/" + job);
+      stage = j.stage || stage;
+      if (j.status !== "running") break;
+    }
+    if (j.status === "error") throw new Error(j.error);
+    const r = j.result;
     r.docLabel = state.doc.label; r.qNum = state.q.num; r.time = new Date();
     state.last = r; state.history.unshift(r);
     drawAnswer(r); drawCost();
