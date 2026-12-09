@@ -70,7 +70,7 @@ The server stops answering once it has spent `spend_cap_usd` (in `systems.yaml`)
 
 ## Online (Hugging Face Spaces)
 
-The demo is online at https://huggingface.co/spaces/maha3mahdi/checklist-verifier. Every push to `main` is copied
+The demo is online at https://huggingface.co/spaces/uj-checklist-team/checklist-verifier. Every push to `main` is copied
 there by `.github/workflows/sync_space.yml`, and the Space rebuilds itself.
 
 The `Dockerfile` at the top of the repository runs the demo on any server. On Hugging Face Spaces: a new
