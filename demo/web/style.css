@@ -130,3 +130,5 @@ tr.now{background:#fff6ef}
 @keyframes s{to{transform:rotate(360deg)}}
 @media (max-width:900px){.grid,.pair,.stats{grid-template-columns:1fr}.models{grid-template-columns:1fr}aside{position:static}h1{font-size:34px}.wrap{padding:20px}}
 #hist tr{cursor:pointer}#hist tr:hover{background:#f7f8fd}
+.qnote{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:#fff6ef;border:1px solid #ffd9c2;color:#8a3a10;font-size:13.5px}
+.qnote.ok{background:#eefaf3;border-color:#bfe8d0;color:#13663f}
