@@ -42,8 +42,4 @@ Each folder has its own README with more detail.
 - ContractNLI (Koreeda and Manning, 2021), Hitachi America, Ltd., CC BY 4.0: `demo/data/legal/LICENSE` and `TERMS`.
 - SPIRIT-CONSORT-ELM (Jiang et al., npj Digital Medicine, 2026), CC BY 4.0: data and code at https://osf.io/kznx4/.
 
-## Use of AI tools
 
-We used Claude (Anthropic), an AI assistant, to help write code and documentation and to maintain this
-repository. Commits made with it show the author name "Claude". The research design, the decisions and the
-review of the results are the team's own.
