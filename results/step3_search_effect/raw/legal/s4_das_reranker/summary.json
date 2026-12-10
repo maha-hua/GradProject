@@ -1,0 +1,16 @@
+{
+  "tasks": 2040,
+  "ran_now": 2006,
+  "errors_now": 0,
+  "minutes": 7.29,
+  "cost_usd_now": 0.9898,
+  "version": "1.1",
+  "config_hash": "5500ba50bc3d",
+  "step": "step3_search_effect",
+  "dataset": "legal",
+  "variant": "s4_das_reranker",
+  "model": "Qwen, thinking off",
+  "prompt": "judge",
+  "documents": 120,
+  "mock": false
+}

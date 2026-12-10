@@ -1,0 +1,16 @@
+{
+  "tasks": 2205,
+  "ran_now": 2099,
+  "errors_now": 0,
+  "minutes": 1.2,
+  "cost_usd_now": 0.1929,
+  "version": "1.1",
+  "config_hash": "9834e960bf93",
+  "step": "step2_search",
+  "dataset": "medical",
+  "variant": "queries_deepseek_per_option",
+  "model": "DeepSeek",
+  "prompt": "query_per_option",
+  "documents": 40,
+  "mock": false
+}

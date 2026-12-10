@@ -1,0 +1,15 @@
+You will search a {doc_type} to answer the checklist question below.
+For EACH option listed under OPTIONS TO SEARCH FOR, write one short SEARCH QUERY (keywords or a short phrase)
+that would find the passages showing that this option applies.
+
+QUESTION
+{question}
+
+OPTIONS TO SEARCH FOR
+{options}
+
+QUESTION-SPECIFIC INSTRUCTION
+{instruction}
+
+Reply with exactly one line per option, in the same order, and nothing else:
+{reply_lines}

@@ -7,6 +7,7 @@ clinical-trial papers (SPIRIT-CONSORT-ELM) and non-disclosure agreements (Contra
 ```
 code/              the research code: data loaders, search, agents, experiments, evaluation (see code/README.md)
 code/notebooks/    one notebook per step of the experiments, with their saved outputs and plots
+results/           every result: raw answers, Excel tables and plots of each step, and the report figures (see results/README.md)
 demo/              the demo page: one question on one test document, live, next to the expert's answer (see demo/README.md)
 ```
 

@@ -1,0 +1,110 @@
+models:
+  qwen:
+    backend: openai
+    model: Qwen/Qwen3.8-27B
+    base_url: https://api.deepinfra.com/v1/openai
+    api_key_env: DEEPINFRA_API_KEY
+    max_concurrency: 16
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: false
+    price_per_m:
+      input: 0.2
+      output: 2.5
+  glimmer:
+    backend: openai
+    model: meta-models/Muse-Glimmer-30B
+    base_url: https://api.deepinfra.com/v1/openai
+    api_key_env: DEEPINFRA_API_KEY
+    max_concurrency: 16
+    system_prefix: 'Reasoning strength: low'
+    max_tokens: 2000
+    extra_body: {}
+    price_per_m:
+      input: 0.3
+      output: 1.2
+  deepseek:
+    backend: openai
+    model: deepseek-ai/DeepSeek-V4.1-Flash-1017
+    base_url: https://api.deepinfra.com/v1/openai
+    api_key_env: DEEPINFRA_API_KEY
+    max_concurrency: 8
+    max_tokens: 2000
+    extra_body: {}
+    price_per_m:
+      input: 0.2
+      output: 0.6
+  sonnet:
+    backend: anthropic
+    base_url: https://api.anthropic.com
+    api_key_env: ANTHROPIC_API_KEY
+    anthropic_version: '2023-06-01'
+    max_concurrency: 8
+    model: claude-sonnet-5-5
+    extra_body:
+      thinking:
+        type: between_tools
+    price_per_m:
+      input: 2.0
+      output: 10.0
+prices_checked_on: '2026-11-06'
+agents:
+- sonnet
+arbiter: deepseek
+best_single: sonnet
+temperature: 0.0
+seed: 42
+max_output_tokens: 400
+retrieval:
+  kind: bge
+  embed_model: BAAI/bge-large-en-v1.5
+  unit: sentence
+  chunk_size: 4
+  keyword_search: true
+  rrf_k: 60
+  mmr_lambda: null
+  k_candidates: 40
+  use_rerank: true
+  rerank_model: mixedbread-ai/mxbai-rerank-large-v1
+  top_k: 32
+  neighbors: 1
+  max_units: 32
+  section_in_text: false
+  skip_headings: true
+research_rounds: 1
+revision_rounds: 1
+concurrency: 16
+sync_every: 50
+dataset: legal
+data_dir: data/legal
+files:
+  train: train.json
+  valid: dev.json
+  test: test.json
+unit_name: span
+domain:
+  persona: You are an expert contract reviewer specialising in non-disclosure agreements
+    (NDAs). Your job is to decide whether a contract entails, contradicts, or does
+    not mention a given statement.
+  general_instruction: Decide the relation between the contract and the STATEMENT.
+    Choose "Entailment" if the contract supports the statement, "Contradiction" if
+    the contract states the opposite, and "NotMentioned" if the contract does not
+    address it. Rely solely on the provided text. Do not include any numbers that
+    are not part of the OPTIONS.
+query_prompt:
+  name: options
+  file: query_options
+  kind: options
+config_hash: 93d2ae43862a
+version: '1.1'
+run_meta:
+  step: step6_final_test
+  part: b
+  exp: exp3
+  dataset: legal
+  split: test
+  variant: sonnet
+  model: sonnet
+  search: s6_options
+  documents: 123
+  mock: false

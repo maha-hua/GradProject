@@ -1,0 +1,198 @@
+date,step,dataset,variant,model,prompt,documents,mock,questions_run_now,errors_now,cost_usd_now,minutes,config_hash
+2026-11-16T09:43:35,step1_qwen_thinking,medical,qwen_current,"Qwen, thinking off",judge,2,False,207,0,0.0788,0.74,9834e960bf93
+2026-11-16T09:46:53,step1_qwen_thinking,medical,qwenT_current,"Qwen, thinking on",judge,2,False,207,0,0.348,3.3,9834e960bf93
+2026-11-16T09:47:01,step1_qwen_thinking,legal,qwen_current,"Qwen, thinking off",judge,2,False,34,0,0.0103,0.11,5500ba50bc3d
+2026-11-16T09:48:27,step1_qwen_thinking,legal,qwenT_current,"Qwen, thinking on",judge,2,False,34,0,0.0547,1.43,5500ba50bc3d
+2026-11-16T12:10:59,step1_qwen_thinking,medical,qwen_current,"Qwen, thinking off",judge,2,False,0,0,0.0,0.0,9834e960bf93
+2026-11-16T12:11:01,step1_qwen_thinking,medical,qwenT_current,"Qwen, thinking on",judge,2,False,0,0,0.0,0.0,9834e960bf93
+2026-11-16T12:11:03,step1_qwen_thinking,legal,qwen_current,"Qwen, thinking off",judge,2,False,0,0,0.0,0.0,5500ba50bc3d
+2026-11-16T12:11:05,step1_qwen_thinking,legal,qwenT_current,"Qwen, thinking on",judge,2,False,0,0,0.0,0.0,5500ba50bc3d
+2026-11-16T12:27:04,step1_qwen_thinking,medical,qwen_current,"Qwen, thinking off",judge,40,False,3933,0,1.444,14.29,9834e960bf93
+2026-11-16T13:16:48,step1_qwen_thinking,medical,qwen_current,"Qwen, thinking off",judge,40,False,0,0,0.0,0.0,9834e960bf93
+2026-11-16T13:24:57,step1_qwen_thinking,medical,qwenT_current,"Qwen, thinking on",judge,40,False,3933,0,6.5918,57.88,9834e960bf93
+2026-11-16T13:32:48,step1_qwen_thinking,legal,qwen_current,"Qwen, thinking off",judge,120,False,2006,0,0.6762,6.03,5500ba50bc3d
+2026-11-16T14:00:46,step1_qwen_thinking,legal,qwenT_current,"Qwen, thinking on",judge,120,False,2006,0,3.4905,27.96,5500ba50bc3d
+2026-11-16T14:01:40,step1_qwen_thinking,medical,qwen_current,"Qwen, thinking off",judge,40,False,0,0,0.0,0.0,9834e960bf93
+2026-11-16T14:01:42,step1_qwen_thinking,medical,qwenT_current,"Qwen, thinking on",judge,40,False,283,0,0.5351,0.01,9834e960bf93
+2026-11-16T14:01:44,step1_qwen_thinking,legal,qwen_current,"Qwen, thinking off",judge,120,False,0,0,0.0,0.0,5500ba50bc3d
+2026-11-16T14:01:44,step1_qwen_thinking,legal,qwenT_current,"Qwen, thinking on",judge,120,False,0,0,0.0,0.0,5500ba50bc3d
+2026-11-16T14:03:07,step1_qwen_thinking,medical,qwen_current,"Qwen, thinking off",judge,40,False,0,0,0.0,0.0,9834e960bf93
+2026-11-16T14:03:07,step1_qwen_thinking,medical,qwenT_current,"Qwen, thinking on",judge,40,False,0,0,0.0,0.0,9834e960bf93
+2026-11-16T14:03:08,step1_qwen_thinking,legal,qwen_current,"Qwen, thinking off",judge,120,False,0,0,0.0,0.0,5500ba50bc3d
+2026-11-16T14:03:08,step1_qwen_thinking,legal,qwenT_current,"Qwen, thinking on",judge,120,False,0,0,0.0,0.0,5500ba50bc3d
+2026-11-16T14:21:43,step2_search,medical,queries_glimmer_current,Glimmer,query,2,False,106,0,0.0349,0.69,9834e960bf93
+2026-11-16T14:22:22,step1_qwen_thinking,medical,qwenT_current,"Qwen, thinking on",judge,40,False,583,0,1.085,65.53,9834e960bf93
+2026-11-16T14:22:57,step2_search,medical,queries_glimmer_per_option,Glimmer,query_per_option,2,False,106,0,0.0437,0.55,9834e960bf93
+2026-11-16T14:23:07,step2_search,medical,queries_deepseek_current,DeepSeek,query,2,False,106,0,0.0051,0.17,9834e960bf93
+2026-11-16T14:23:17,step2_search,medical,queries_deepseek_options,DeepSeek,query_options,2,False,106,0,0.0064,0.16,9834e960bf93
+2026-11-16T14:23:33,step2_search,medical,queries_deepseek_per_option,DeepSeek,query_per_option,2,False,106,0,0.0094,0.26,9834e960bf93
+2026-11-16T14:23:40,step2_search,medical,queries_qwen_current,"Qwen, thinking off",query,2,False,106,0,0.0078,0.12,9834e960bf93
+2026-11-16T14:23:46,step2_search,medical,queries_qwen_options,"Qwen, thinking off",query_options,2,False,106,0,0.0093,0.1,9834e960bf93
+2026-11-16T14:23:57,step2_search,medical,queries_qwen_per_option,"Qwen, thinking off",query_per_option,2,False,106,0,0.0171,0.18,9834e960bf93
+2026-11-16T14:24:00,step2_search,legal,queries_glimmer_current,Glimmer,query,2,False,23,0,0.0067,0.05,5500ba50bc3d
+2026-11-16T14:24:03,step2_search,legal,queries_glimmer_options,Glimmer,query_options,2,False,23,0,0.0073,0.05,5500ba50bc3d
+2026-11-16T14:24:06,step2_search,legal,queries_glimmer_per_option,Glimmer,query_per_option,2,False,23,0,0.0091,0.05,5500ba50bc3d
+2026-11-16T14:24:08,step2_search,legal,queries_deepseek_current,DeepSeek,query,2,False,23,0,0.0009,0.03,5500ba50bc3d
+2026-11-16T14:24:10,step2_search,legal,queries_deepseek_options,DeepSeek,query_options,2,False,23,0,0.0011,0.03,5500ba50bc3d
+2026-11-16T14:24:13,step2_search,legal,queries_deepseek_per_option,DeepSeek,query_per_option,2,False,23,0,0.0015,0.05,5500ba50bc3d
+2026-11-16T14:24:15,step2_search,legal,queries_qwen_current,"Qwen, thinking off",query,2,False,23,0,0.0014,0.03,5500ba50bc3d
+2026-11-16T14:24:17,step2_search,legal,queries_qwen_options,"Qwen, thinking off",query_options,2,False,23,0,0.0016,0.03,5500ba50bc3d
+2026-11-16T14:24:19,step2_search,legal,queries_qwen_per_option,"Qwen, thinking off",query_per_option,2,False,23,0,0.0025,0.04,5500ba50bc3d
+2026-11-16T14:30:45,step2_search,medical,queries_glimmer_current,Glimmer,query,40,False,2099,0,0.6959,4.3,9834e960bf93
+2026-11-16T14:35:57,step2_search,medical,queries_glimmer_options,Glimmer,query_options,40,False,2099,0,0.7685,5.2,9834e960bf93
+2026-11-16T14:40:42,step2_search,medical,queries_glimmer_per_option,Glimmer,query_per_option,40,False,2099,0,0.8813,4.75,9834e960bf93
+2026-11-16T14:41:28,step2_search,medical,queries_deepseek_current,DeepSeek,query,40,False,2099,0,0.1036,0.76,9834e960bf93
+2026-11-16T14:42:25,step2_search,medical,queries_deepseek_options,DeepSeek,query_options,40,False,2099,0,0.1302,0.96,9834e960bf93
+2026-11-16T14:43:37,step2_search,medical,queries_deepseek_per_option,DeepSeek,query_per_option,40,False,2099,0,0.1929,1.2,9834e960bf93
+2026-11-16T14:44:03,step2_search,medical,queries_qwen_current,"Qwen, thinking off",query,40,False,2099,0,0.1591,0.43,9834e960bf93
+2026-11-16T14:44:28,step2_search,medical,queries_qwen_options,"Qwen, thinking off",query_options,40,False,2099,0,0.1896,0.41,9834e960bf93
+2026-11-16T14:45:22,step2_search,medical,queries_qwen_per_option,"Qwen, thinking off",query_per_option,40,False,2099,0,0.3492,0.9,9834e960bf93
+2026-11-16T14:45:32,step2_search,legal,queries_glimmer_current,Glimmer,query,120,False,1153,0,0.3385,0.15,5500ba50bc3d
+2026-11-16T14:45:44,step2_search,legal,queries_glimmer_options,Glimmer,query_options,120,False,1153,0,0.3686,0.2,5500ba50bc3d
+2026-11-16T14:45:52,step2_search,legal,queries_glimmer_per_option,Glimmer,query_per_option,120,False,1153,0,0.4574,0.15,5500ba50bc3d
+2026-11-16T14:45:56,step2_search,legal,queries_deepseek_current,DeepSeek,query,120,False,1153,0,0.0462,0.06,5500ba50bc3d
+2026-11-16T14:45:59,step2_search,legal,queries_deepseek_options,DeepSeek,query_options,120,False,1153,0,0.0569,0.04,5500ba50bc3d
+2026-11-16T14:46:02,step2_search,legal,queries_deepseek_per_option,DeepSeek,query_per_option,120,False,1153,0,0.0748,0.05,5500ba50bc3d
+2026-11-16T14:46:04,step2_search,legal,queries_qwen_current,"Qwen, thinking off",query,120,False,1153,0,0.07,0.02,5500ba50bc3d
+2026-11-16T14:46:06,step2_search,legal,queries_qwen_options,"Qwen, thinking off",query_options,120,False,1153,0,0.0804,0.03,5500ba50bc3d
+2026-11-16T14:46:09,step2_search,legal,queries_qwen_per_option,"Qwen, thinking off",query_per_option,120,False,1153,0,0.1276,0.05,5500ba50bc3d
+2026-11-16T15:41:37,step1_qwen_thinking,legal,qwen_current,"Qwen, thinking off",judge,120,False,0,0,0.0,0.0,5500ba50bc3d
+2026-11-16T15:41:39,step1_qwen_thinking,legal,qwenT_current,"Qwen, thinking on",judge,120,False,0,0,0.0,0.0,5500ba50bc3d
+2026-11-16T19:27:16,step3_search_effect,medical,s1_old,"Qwen, thinking off",judge,2,False,207,0,0.1071,0.73,9834e960bf93
+2026-11-16T19:28:24,step3_search_effect,medical,s6_options,"Qwen, thinking off",judge,2,False,207,0,0.1157,0.86,9834e960bf93
+2026-11-16T19:29:16,step3_search_effect,medical,s4_das_reranker,"Qwen, thinking off",judge,2,False,207,0,0.1142,0.86,9834e960bf93
+2026-11-16T19:29:23,step3_search_effect,legal,s1_old,"Qwen, thinking off",judge,2,False,34,0,0.0162,0.12,5500ba50bc3d
+2026-11-16T19:29:34,step3_search_effect,legal,s6_options,"Qwen, thinking off",judge,2,False,34,0,0.0161,0.16,5500ba50bc3d
+2026-11-16T19:29:43,step3_search_effect,legal,s4_das_reranker,"Qwen, thinking off",judge,2,False,34,0,0.0161,0.15,5500ba50bc3d
+2026-11-16T19:51:48,step3_search_effect,medical,s1_old,"Qwen, thinking off",judge,40,False,3933,0,2.007,12.15,9834e960bf93
+2026-11-16T20:08:17,step3_search_effect,medical,s6_options,"Qwen, thinking off",judge,40,False,3933,0,2.186,15.77,9834e960bf93
+2026-11-16T20:24:19,step3_search_effect,medical,s4_das_reranker,"Qwen, thinking off",judge,40,False,3933,0,2.1483,16.03,9834e960bf93
+2026-11-16T20:31:33,step3_search_effect,legal,s1_old,"Qwen, thinking off",judge,120,False,2006,0,0.9955,6.45,5500ba50bc3d
+2026-11-16T20:40:23,step3_search_effect,legal,s6_options,"Qwen, thinking off",judge,120,False,2006,0,1.005,7.94,5500ba50bc3d
+2026-11-16T20:47:41,step3_search_effect,legal,s4_das_reranker,"Qwen, thinking off",judge,120,False,2006,0,0.9898,7.29,5500ba50bc3d
+2026-11-23T10:32:47,step2b_semantic,medical,s1_old,deepseek,context_recall,2,False,106,0,0.0505,0.3,9834e960bf93
+2026-11-23T10:33:03,step2b_semantic,medical,s1_old,deepseek,context_recall,2,False,106,0,0.0512,0.3,9834e960bf93
+2026-11-23T10:33:16,step2b_semantic,medical,s1_old,deepseek,context_recall,2,False,106,0,0.0502,0.2,9834e960bf93
+2026-11-23T10:33:33,step2b_semantic,medical,s2_no_titles,deepseek,context_recall,2,False,106,0,0.0538,0.3,9834e960bf93
+2026-11-23T10:33:49,step2b_semantic,medical,s2_no_titles,deepseek,context_recall,2,False,106,0,0.0542,0.3,9834e960bf93
+2026-11-23T10:34:02,step2b_semantic,medical,s2_no_titles,deepseek,context_recall,2,False,106,0,0.0538,0.2,9834e960bf93
+2026-11-23T10:34:19,step2b_semantic,medical,s3_sentences,deepseek,context_recall,2,False,106,0,0.0531,0.3,9834e960bf93
+2026-11-23T10:34:33,step2b_semantic,medical,s3_sentences,deepseek,context_recall,2,False,106,0,0.0538,0.2,9834e960bf93
+2026-11-23T10:34:46,step2b_semantic,medical,s3_sentences,deepseek,context_recall,2,False,106,0,0.0532,0.2,9834e960bf93
+2026-11-23T10:35:04,step2b_semantic,medical,s4_das_reranker,deepseek,context_recall,2,False,106,0,0.0537,0.3,9834e960bf93
+2026-11-23T10:35:18,step2b_semantic,medical,s4_das_reranker,deepseek,context_recall,2,False,106,0,0.0539,0.2,9834e960bf93
+2026-11-23T10:35:32,step2b_semantic,medical,s4_das_reranker,deepseek,context_recall,2,False,106,0,0.0531,0.2,9834e960bf93
+2026-11-23T10:35:44,step2b_semantic,medical,s5_keywords,deepseek,context_recall,2,False,106,0,0.0541,0.2,9834e960bf93
+2026-11-23T10:35:58,step2b_semantic,medical,s5_keywords,deepseek,context_recall,2,False,106,0,0.0541,0.2,9834e960bf93
+2026-11-23T10:36:12,step2b_semantic,medical,s5_keywords,deepseek,context_recall,2,False,106,0,0.0536,0.2,9834e960bf93
+2026-11-23T10:36:25,step2b_semantic,medical,s6_options,deepseek,context_recall,2,False,106,0,0.0543,0.2,9834e960bf93
+2026-11-23T10:36:38,step2b_semantic,medical,s6_options,deepseek,context_recall,2,False,106,0,0.054,0.2,9834e960bf93
+2026-11-23T10:36:51,step2b_semantic,medical,s6_options,deepseek,context_recall,2,False,106,0,0.054,0.2,9834e960bf93
+2026-11-23T10:37:08,step2b_semantic,medical,s7_per_option,deepseek,context_recall,2,False,106,0,0.0548,0.3,9834e960bf93
+2026-11-23T10:37:25,step2b_semantic,medical,s7_per_option,deepseek,context_recall,2,False,106,0,0.0547,0.3,9834e960bf93
+2026-11-23T10:37:39,step2b_semantic,medical,s7_per_option,deepseek,context_recall,2,False,106,0,0.0544,0.2,9834e960bf93
+2026-11-23T10:37:42,step2b_semantic,legal,s1_old,deepseek,context_recall,2,False,23,0,0.0079,0.0,5500ba50bc3d
+2026-11-23T10:37:45,step2b_semantic,legal,s1_old,deepseek,context_recall,2,False,23,0,0.0079,0.0,5500ba50bc3d
+2026-11-23T10:37:47,step2b_semantic,legal,s1_old,deepseek,context_recall,2,False,23,0,0.0081,0.0,5500ba50bc3d
+2026-11-23T10:37:47,step2b_semantic,legal,s2_no_titles,deepseek,context_recall,2,False,23,0,0.0079,0.0,5500ba50bc3d
+2026-11-23T10:37:47,step2b_semantic,legal,s2_no_titles,deepseek,context_recall,2,False,23,0,0.0079,0.0,5500ba50bc3d
+2026-11-23T10:37:47,step2b_semantic,legal,s2_no_titles,deepseek,context_recall,2,False,23,0,0.0081,0.0,5500ba50bc3d
+2026-11-23T10:37:51,step2b_semantic,legal,s3_sentences,deepseek,context_recall,2,False,23,0,0.0079,0.1,5500ba50bc3d
+2026-11-23T10:37:53,step2b_semantic,legal,s3_sentences,deepseek,context_recall,2,False,23,0,0.008,0.0,5500ba50bc3d
+2026-11-23T10:37:56,step2b_semantic,legal,s3_sentences,deepseek,context_recall,2,False,23,0,0.008,0.0,5500ba50bc3d
+2026-11-23T10:37:58,step2b_semantic,legal,s4_das_reranker,deepseek,context_recall,2,False,23,0,0.008,0.0,5500ba50bc3d
+2026-11-23T10:38:01,step2b_semantic,legal,s4_das_reranker,deepseek,context_recall,2,False,23,0,0.0081,0.0,5500ba50bc3d
+2026-11-23T10:38:03,step2b_semantic,legal,s4_das_reranker,deepseek,context_recall,2,False,23,0,0.0082,0.0,5500ba50bc3d
+2026-11-23T10:38:05,step2b_semantic,legal,s5_keywords,deepseek,context_recall,2,False,23,0,0.008,0.0,5500ba50bc3d
+2026-11-23T10:38:07,step2b_semantic,legal,s5_keywords,deepseek,context_recall,2,False,23,0,0.0081,0.0,5500ba50bc3d
+2026-11-23T10:38:10,step2b_semantic,legal,s5_keywords,deepseek,context_recall,2,False,23,0,0.0082,0.0,5500ba50bc3d
+2026-11-23T10:38:12,step2b_semantic,legal,s6_options,deepseek,context_recall,2,False,23,0,0.0079,0.0,5500ba50bc3d
+2026-11-23T10:38:14,step2b_semantic,legal,s6_options,deepseek,context_recall,2,False,23,0,0.0081,0.0,5500ba50bc3d
+2026-11-23T10:38:15,step2b_semantic,legal,s6_options,deepseek,context_recall,2,False,23,0,0.0082,0.0,5500ba50bc3d
+2026-11-23T10:38:18,step2b_semantic,legal,s7_per_option,deepseek,context_recall,2,False,23,0,0.008,0.0,5500ba50bc3d
+2026-11-23T10:38:20,step2b_semantic,legal,s7_per_option,deepseek,context_recall,2,False,23,0,0.0081,0.0,5500ba50bc3d
+2026-11-23T10:38:23,step2b_semantic,legal,s7_per_option,deepseek,context_recall,2,False,23,0,0.008,0.0,5500ba50bc3d
+2026-11-23T10:58:49,step2b_semantic,medical,s1_old,deepseek,context_recall,all,False,2099,0,0.4774,2.5,9834e960bf93
+2026-11-23T11:01:05,step2b_semantic,medical,s1_old,deepseek,context_recall,all,False,2099,0,0.4738,2.3,9834e960bf93
+2026-11-23T11:03:24,step2b_semantic,medical,s1_old,deepseek,context_recall,all,False,2099,0,0.4794,2.3,9834e960bf93
+2026-11-23T11:06:05,step2b_semantic,medical,s2_no_titles,deepseek,context_recall,all,False,2099,0,0.487,2.7,9834e960bf93
+2026-11-23T11:08:21,step2b_semantic,medical,s2_no_titles,deepseek,context_recall,all,False,2099,0,0.4888,2.3,9834e960bf93
+2026-11-23T11:10:26,step2b_semantic,medical,s2_no_titles,deepseek,context_recall,all,False,2099,0,0.4891,2.1,9834e960bf93
+2026-11-23T11:13:02,step2b_semantic,medical,s3_sentences,deepseek,context_recall,all,False,2099,0,0.4895,2.6,9834e960bf93
+2026-11-23T11:19:28,step2b_semantic,medical,s3_sentences,deepseek,context_recall,all,False,2099,0,0.4903,6.4,9834e960bf93
+2026-11-23T11:21:37,step2b_semantic,medical,s3_sentences,deepseek,context_recall,all,False,2099,0,0.4979,2.2,9834e960bf93
+2026-11-23T11:24:01,step2b_semantic,medical,s4_das_reranker,deepseek,context_recall,all,False,2099,0,0.4544,2.4,9834e960bf93
+2026-11-23T11:26:11,step2b_semantic,medical,s4_das_reranker,deepseek,context_recall,all,False,2099,0,0.4528,2.2,9834e960bf93
+2026-11-23T11:32:23,step2b_semantic,medical,s4_das_reranker,deepseek,context_recall,all,False,2099,0,0.4609,6.2,9834e960bf93
+2026-11-23T11:34:27,step2b_semantic,medical,s5_keywords,deepseek,context_recall,all,False,2099,0,0.4564,2.1,9834e960bf93
+2026-11-23T11:40:37,step2b_semantic,medical,s5_keywords,deepseek,context_recall,all,False,2099,0,0.4553,6.2,9834e960bf93
+2026-11-23T11:42:25,step2b_semantic,medical,s5_keywords,deepseek,context_recall,all,False,2099,0,0.4602,1.8,9834e960bf93
+2026-11-23T11:44:07,step2b_semantic,medical,s6_options,deepseek,context_recall,all,False,2099,0,0.4457,1.7,9834e960bf93
+2026-11-23T11:45:43,step2b_semantic,medical,s6_options,deepseek,context_recall,all,False,2099,0,0.4526,1.6,9834e960bf93
+2026-11-23T11:51:43,step2b_semantic,medical,s6_options,deepseek,context_recall,all,False,2099,0,0.4613,6.0,9834e960bf93
+2026-11-23T11:54:11,step2b_semantic,medical,s7_per_option,deepseek,context_recall,all,False,2099,0,0.5234,2.5,9834e960bf93
+2026-11-23T11:56:34,step2b_semantic,medical,s7_per_option,deepseek,context_recall,all,False,2099,0,0.5233,2.4,9834e960bf93
+2026-11-23T11:58:40,step2b_semantic,medical,s7_per_option,deepseek,context_recall,all,False,2099,0,0.5387,2.1,9834e960bf93
+2026-11-23T11:58:57,step2b_semantic,legal,s1_old,deepseek,context_recall,all,False,1153,0,0.0592,0.3,5500ba50bc3d
+2026-11-23T11:59:13,step2b_semantic,legal,s1_old,deepseek,context_recall,all,False,1153,0,0.0514,0.3,5500ba50bc3d
+2026-11-23T11:59:31,step2b_semantic,legal,s1_old,deepseek,context_recall,all,False,1153,0,0.055,0.3,5500ba50bc3d
+2026-11-23T11:59:31,step2b_semantic,legal,s2_no_titles,deepseek,context_recall,all,False,1153,0,0.0592,0.0,5500ba50bc3d
+2026-11-23T11:59:31,step2b_semantic,legal,s2_no_titles,deepseek,context_recall,all,False,1153,0,0.0514,0.0,5500ba50bc3d
+2026-11-23T11:59:31,step2b_semantic,legal,s2_no_titles,deepseek,context_recall,all,False,1153,0,0.055,0.0,5500ba50bc3d
+2026-11-23T11:59:49,step2b_semantic,legal,s3_sentences,deepseek,context_recall,all,False,1153,0,0.0637,0.3,5500ba50bc3d
+2026-11-23T12:00:06,step2b_semantic,legal,s3_sentences,deepseek,context_recall,all,False,1153,0,0.0554,0.3,5500ba50bc3d
+2026-11-23T12:00:23,step2b_semantic,legal,s3_sentences,deepseek,context_recall,all,False,1153,0,0.0607,0.3,5500ba50bc3d
+2026-11-23T12:00:39,step2b_semantic,legal,s4_das_reranker,deepseek,context_recall,all,False,1153,0,0.0454,0.3,5500ba50bc3d
+2026-11-23T12:00:53,step2b_semantic,legal,s4_das_reranker,deepseek,context_recall,all,False,1153,0,0.042,0.2,5500ba50bc3d
+2026-11-23T12:01:09,step2b_semantic,legal,s4_das_reranker,deepseek,context_recall,all,False,1153,0,0.0438,0.3,5500ba50bc3d
+2026-11-23T12:01:21,step2b_semantic,legal,s5_keywords,deepseek,context_recall,all,False,1153,0,0.0475,0.2,5500ba50bc3d
+2026-11-23T12:01:32,step2b_semantic,legal,s5_keywords,deepseek,context_recall,all,False,1153,0,0.0436,0.2,5500ba50bc3d
+2026-11-23T12:01:44,step2b_semantic,legal,s5_keywords,deepseek,context_recall,all,False,1153,0,0.0477,0.2,5500ba50bc3d
+2026-11-23T12:01:56,step2b_semantic,legal,s6_options,deepseek,context_recall,all,False,1153,0,0.0477,0.2,5500ba50bc3d
+2026-11-23T12:02:02,step2b_semantic,legal,s6_options,deepseek,context_recall,all,False,1153,0,0.038,0.1,5500ba50bc3d
+2026-11-23T12:02:08,step2b_semantic,legal,s6_options,deepseek,context_recall,all,False,1153,0,0.0478,0.1,5500ba50bc3d
+2026-11-23T12:02:23,step2b_semantic,legal,s7_per_option,deepseek,context_recall,all,False,1153,0,0.0391,0.2,5500ba50bc3d
+2026-11-23T12:02:37,step2b_semantic,legal,s7_per_option,deepseek,context_recall,all,False,1153,0,0.0447,0.2,5500ba50bc3d
+2026-11-23T12:07:09,step2b_semantic,legal,s7_per_option,deepseek,context_recall,all,False,1153,0,0.0466,4.5,5500ba50bc3d
+2026-11-23T12:24:18,step2b_semantic,medical,s1_old,deepseek,context_recall,2,False,3,0,0.0084,0.3,9834e960bf93
+2026-11-23T12:24:36,step2b_semantic,medical,s1_old,deepseek,context_recall,2,False,4,0,0.0109,0.3,9834e960bf93
+2026-11-23T12:24:54,step2b_semantic,medical,s1_old,deepseek,context_recall,2,False,6,0,0.0155,0.3,9834e960bf93
+2026-11-23T12:25:12,step2b_semantic,medical,s2_no_titles,deepseek,context_recall,2,False,3,0,0.009,0.3,9834e960bf93
+2026-11-23T12:25:30,step2b_semantic,medical,s2_no_titles,deepseek,context_recall,2,False,4,0,0.0118,0.3,9834e960bf93
+2026-11-23T12:25:47,step2b_semantic,medical,s2_no_titles,deepseek,context_recall,2,False,5,0,0.014,0.3,9834e960bf93
+2026-11-23T12:26:05,step2b_semantic,medical,s3_sentences,deepseek,context_recall,2,False,2,0,0.0054,0.3,9834e960bf93
+2026-11-23T12:26:24,step2b_semantic,medical,s3_sentences,deepseek,context_recall,2,False,4,0,0.0112,0.3,9834e960bf93
+2026-11-23T12:26:42,step2b_semantic,medical,s3_sentences,deepseek,context_recall,2,False,4,0,0.0112,0.3,9834e960bf93
+2026-11-23T12:27:00,step2b_semantic,medical,s4_das_reranker,deepseek,context_recall,2,False,1,0,0.0028,0.3,9834e960bf93
+2026-11-23T12:27:19,step2b_semantic,medical,s4_das_reranker,deepseek,context_recall,2,False,4,0,0.0115,0.3,9834e960bf93
+2026-11-23T12:27:40,step2b_semantic,medical,s4_das_reranker,deepseek,context_recall,2,False,3,0,0.0086,0.3,9834e960bf93
+2026-11-23T12:27:41,step2b_semantic,medical,s5_keywords,deepseek,context_recall,2,False,1,0,0.0028,0.0,9834e960bf93
+2026-11-23T12:27:59,step2b_semantic,medical,s5_keywords,deepseek,context_recall,2,False,4,0,0.0114,0.3,9834e960bf93
+2026-11-23T12:28:19,step2b_semantic,medical,s5_keywords,deepseek,context_recall,2,False,4,0,0.0115,0.3,9834e960bf93
+2026-11-23T12:28:36,step2b_semantic,medical,s6_options,deepseek,context_recall,2,False,4,0,0.0113,0.3,9834e960bf93
+2026-11-23T12:28:56,step2b_semantic,medical,s6_options,deepseek,context_recall,2,False,6,0,0.0169,0.3,9834e960bf93
+2026-11-23T12:29:14,step2b_semantic,medical,s6_options,deepseek,context_recall,2,False,5,0,0.0145,0.3,9834e960bf93
+2026-11-23T12:29:34,step2b_semantic,medical,s7_per_option,deepseek,context_recall,2,False,4,0,0.0115,0.3,9834e960bf93
+2026-11-23T12:29:52,step2b_semantic,medical,s7_per_option,deepseek,context_recall,2,False,4,0,0.0107,0.3,9834e960bf93
+2026-11-23T12:30:12,step2b_semantic,medical,s7_per_option,deepseek,context_recall,2,False,5,0,0.0142,0.3,9834e960bf93
+2026-11-23T12:30:41,step2b_semantic,medical,s1_old,deepseek,context_recall,all,False,7,0,0.0199,0.4,9834e960bf93
+2026-11-23T12:31:02,step2b_semantic,medical,s1_old,deepseek,context_recall,all,False,8,0,0.0232,0.3,9834e960bf93
+2026-11-23T12:31:22,step2b_semantic,medical,s1_old,deepseek,context_recall,all,False,7,0,0.0199,0.3,9834e960bf93
+2026-11-23T12:31:44,step2b_semantic,medical,s2_no_titles,deepseek,context_recall,all,False,5,0,0.0145,0.4,9834e960bf93
+2026-11-23T12:32:06,step2b_semantic,medical,s2_no_titles,deepseek,context_recall,all,False,6,0,0.0181,0.4,9834e960bf93
+2026-11-23T12:32:27,step2b_semantic,medical,s2_no_titles,deepseek,context_recall,all,False,7,0,0.0194,0.4,9834e960bf93
+2026-11-23T12:32:49,step2b_semantic,medical,s3_sentences,deepseek,context_recall,all,False,6,0,0.0166,0.4,9834e960bf93
+2026-11-23T12:33:08,step2b_semantic,medical,s3_sentences,deepseek,context_recall,all,False,6,0,0.0163,0.3,9834e960bf93
+2026-11-23T12:33:28,step2b_semantic,medical,s3_sentences,deepseek,context_recall,all,False,7,0,0.0187,0.3,9834e960bf93
+2026-11-23T12:33:49,step2b_semantic,medical,s4_das_reranker,deepseek,context_recall,all,False,7,0,0.0204,0.4,9834e960bf93
+2026-11-23T12:34:09,step2b_semantic,medical,s4_das_reranker,deepseek,context_recall,all,False,6,0,0.0168,0.3,9834e960bf93
+2026-11-23T12:34:29,step2b_semantic,medical,s4_das_reranker,deepseek,context_recall,all,False,6,0,0.016,0.3,9834e960bf93
+2026-11-23T12:34:49,step2b_semantic,medical,s5_keywords,deepseek,context_recall,all,False,5,0,0.015,0.3,9834e960bf93
+2026-11-23T12:35:07,step2b_semantic,medical,s5_keywords,deepseek,context_recall,all,False,5,0,0.0139,0.3,9834e960bf93
+2026-11-23T12:35:27,step2b_semantic,medical,s5_keywords,deepseek,context_recall,all,False,9,0,0.0243,0.3,9834e960bf93
+2026-11-23T12:35:48,step2b_semantic,medical,s6_options,deepseek,context_recall,all,False,8,0,0.0219,0.4,9834e960bf93
+2026-11-23T12:36:08,step2b_semantic,medical,s6_options,deepseek,context_recall,all,False,6,0,0.0171,0.3,9834e960bf93
+2026-11-23T12:36:28,step2b_semantic,medical,s6_options,deepseek,context_recall,all,False,6,0,0.0168,0.3,9834e960bf93
+2026-11-23T12:36:48,step2b_semantic,medical,s7_per_option,deepseek,context_recall,all,False,7,0,0.0207,0.3,9834e960bf93
+2026-11-23T12:37:07,step2b_semantic,medical,s7_per_option,deepseek,context_recall,all,False,6,0,0.0171,0.3,9834e960bf93
+2026-11-23T12:37:27,step2b_semantic,medical,s7_per_option,deepseek,context_recall,all,False,6,0,0.0172,0.3,9834e960bf93

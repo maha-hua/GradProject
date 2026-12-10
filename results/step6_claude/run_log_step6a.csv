@@ -1,0 +1,12 @@
+date,step,dataset,variant,model,prompt,documents,mock,questions_run_now,errors_now,cost_usd_now,minutes,config_hash
+2026-12-01T18:22:17,step6_final_test,medical,exp1/haiku,haiku,judge,40,False,4140,0,1.0002,16.65,06b1e783db0e
+2026-12-01T19:02:13,step6_final_test,medical,exp1/haiku,haiku,judge,40,False,0,0,0.0,0.0,06b1e783db0e
+2026-12-01T19:23:46,step6_final_test,medical,exp1/haiku,haiku,judge,40,False,0,0,0.0,0.0,06b1e783db0e
+2026-12-01T19:43:16,step6_final_test,legal,exp1/haiku,haiku,judge,123,False,2091,0,0.4256,6.04,99e60607568b
+2026-12-01T20:36:37,step6_final_test,medical,exp1/sonnet,sonnet,judge,40,False,3920,0,19.0515,16.71,df22e3aca64a
+2026-12-02T11:35:01,step6_final_test,legal,exp1/sonnet,sonnet,judge,123,False,1721,0,7.3073,4.76,4780f9f1bdee
+2026-12-03T09:01:54,step6_final_test,legal,exp1/sonnet,sonnet,judge,2,False,34,0,0.1095,44.48,93d2ae43862a
+2026-12-03T09:12:00,step6_final_test,legal,exp1/sonnet,sonnet,judge,2,False,0,0,0.0,0.0,93d2ae43862a
+2026-12-03T10:15:21,step6_final_test,legal,exp1/sonnet,sonnet,judge,2,False,0,0,0.0,0.0,93d2ae43862a
+2026-12-03T10:17:52,step6_final_test,legal,exp1/sonnet,sonnet,judge,2,False,0,0,0.0,0.0,93d2ae43862a
+2026-12-03T10:27:54,step6_final_test,legal,exp1/sonnet,sonnet,judge,123,False,2057,0,8.1481,7.29,93d2ae43862a

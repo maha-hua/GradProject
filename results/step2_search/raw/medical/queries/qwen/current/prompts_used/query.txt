@@ -1,0 +1,11 @@
+You will search a {doc_type} to answer the checklist question below.
+Write ONE short SEARCH QUERY (keywords or a short phrase) that would find the passages needed to answer it.
+
+QUESTION
+{question}
+
+QUESTION-SPECIFIC INSTRUCTION
+{instruction}
+
+Reply with exactly one line:
+Query: <your search query>

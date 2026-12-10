@@ -1,0 +1,25 @@
+{
+  "step": "step2_search",
+  "variant": "s4_das_reranker",
+  "label": "4. + re-ranker of Das",
+  "change": "The re-ranker of Das et al. (mxbai-rerank-large-v1) instead of bge-reranker-base.",
+  "query_prompt": "current",
+  "writer": "deepseek",
+  "retrieval": {
+    "unit": "sentence",
+    "chunk_size": 4,
+    "keyword_search": false,
+    "rrf_k": 60,
+    "mmr_lambda": null,
+    "use_rerank": true,
+    "neighbors": 1,
+    "max_units": 32,
+    "section_in_text": false,
+    "skip_headings": true,
+    "kind": "bge",
+    "embed_model": "BAAI/bge-large-en-v1.5",
+    "k_candidates": 40,
+    "rerank_model": "mixedbread-ai/mxbai-rerank-large-v1",
+    "top_k": 32
+  }
+}

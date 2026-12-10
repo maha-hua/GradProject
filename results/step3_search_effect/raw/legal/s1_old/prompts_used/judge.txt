@@ -1,0 +1,25 @@
+GENERAL INSTRUCTION
+{general_instruction}
+
+DOCUMENT TYPE: {doc_type}
+
+TEXT
+Each sentence starts with its ID, e.g. [S12]. If the information is not in the TEXT, treat it as absent from the document.
+{context}
+
+QUESTION
+{question}
+
+QUESTION-SPECIFIC INSTRUCTION
+{instruction}
+
+OPTIONS
+{options}
+{review}
+RESPONSE FORMAT
+Reply with exactly these five lines and nothing else:
+Rationale: <one short sentence explaining your decision>
+Evidence: <the IDs of the sentences in the TEXT that support your answer, inside square brackets, or [none]>
+Sufficient: <yes or no: is the evidence in the TEXT enough to answer with confidence?>
+Missing: <the information you would still need to search for, or none>
+Answer: <{response_format}>

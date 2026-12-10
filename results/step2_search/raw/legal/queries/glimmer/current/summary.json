@@ -1,0 +1,16 @@
+{
+  "tasks": 1176,
+  "ran_now": 1153,
+  "errors_now": 0,
+  "minutes": 0.15,
+  "cost_usd_now": 0.3385,
+  "version": "1.1",
+  "config_hash": "5500ba50bc3d",
+  "step": "step2_search",
+  "dataset": "legal",
+  "variant": "queries_glimmer_current",
+  "model": "Glimmer",
+  "prompt": "query",
+  "documents": 120,
+  "mock": false
+}

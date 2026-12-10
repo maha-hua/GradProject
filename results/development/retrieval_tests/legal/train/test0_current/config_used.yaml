@@ -1,0 +1,24 @@
+test: test0_current
+about: 'Search test 0. The v1.0 search: chunks of 4 sentences, meaning search, 8 chunks
+  kept.'
+query: item
+retrieval:
+  unit: chunk
+  chunk_size: 4
+  keyword_search: false
+  rrf_k: 60
+  mmr_lambda: null
+  use_rerank: true
+  neighbors: 0
+  max_units: null
+  section_in_text: false
+  kind: bge
+  embed_model: BAAI/bge-large-en-v1.5
+  k_candidates: 20
+  rerank_model: BAAI/bge-reranker-base
+  top_k: 8
+dataset: legal
+split: train
+limit_docs: null
+tfidf: false
+all_tasks: false

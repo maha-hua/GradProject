@@ -1,0 +1,19 @@
+{
+  "tasks": 2091,
+  "ran_now": 2091,
+  "errors_now": 0,
+  "minutes": 7.08,
+  "cost_usd_now": 0.394,
+  "version": "1.1",
+  "config_hash": "99e60607568b",
+  "step": "step6_final_test",
+  "part": "b",
+  "exp": "exp3b",
+  "dataset": "legal",
+  "split": "test",
+  "variant": "haiku",
+  "model": "haiku",
+  "search": "s6_options",
+  "documents": 123,
+  "mock": false
+}

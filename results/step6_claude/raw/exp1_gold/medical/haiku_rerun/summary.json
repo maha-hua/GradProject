@@ -1,0 +1,18 @@
+{
+  "tasks": 100,
+  "ran_now": 100,
+  "errors_now": 0,
+  "minutes": 0.42,
+  "cost_usd_now": 0.0248,
+  "version": "1.1",
+  "config_hash": "06b1e783db0e",
+  "step": "step6_final_test",
+  "part": "d",
+  "exp": "exp1",
+  "dataset": "medical",
+  "split": "test",
+  "variant": "haiku_rerun",
+  "model": "haiku",
+  "documents": 34,
+  "mock": false
+}

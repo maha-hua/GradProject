@@ -1,0 +1,108 @@
+models:
+  qwen:
+    backend: openai
+    model: Qwen/Qwen3.8-27B
+    base_url: https://api.deepinfra.com/v1/openai
+    api_key_env: DEEPINFRA_API_KEY
+    max_concurrency: 16
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: false
+    price_per_m:
+      input: 0.2
+      output: 2.5
+  glimmer:
+    backend: openai
+    model: meta-models/Muse-Glimmer-30B
+    base_url: https://api.deepinfra.com/v1/openai
+    api_key_env: DEEPINFRA_API_KEY
+    max_concurrency: 16
+    system_prefix: 'Reasoning strength: low'
+    max_tokens: 2000
+    extra_body: {}
+    price_per_m:
+      input: 0.3
+      output: 1.2
+  deepseek:
+    backend: openai
+    model: deepseek-ai/DeepSeek-V4.1-Flash-1017
+    base_url: https://api.deepinfra.com/v1/openai
+    api_key_env: DEEPINFRA_API_KEY
+    max_concurrency: 8
+    max_tokens: 2000
+    extra_body: {}
+    price_per_m:
+      input: 0.2
+      output: 0.6
+prices_checked_on: '2026-11-06'
+agents:
+- qwen
+- glimmer
+arbiter: deepseek
+best_single: qwen
+temperature: 0.0
+seed: 42
+max_output_tokens: 400
+retrieval:
+  kind: bge
+  embed_model: BAAI/bge-large-en-v1.5
+  unit: sentence
+  chunk_size: 4
+  keyword_search: false
+  rrf_k: 60
+  mmr_lambda: null
+  k_candidates: 40
+  use_rerank: true
+  rerank_model: mixedbread-ai/mxbai-rerank-large-v1
+  top_k: 32
+  neighbors: 1
+  max_units: 32
+  section_in_text: false
+  skip_headings: true
+research_rounds: 1
+revision_rounds: 1
+concurrency: 16
+sync_every: 50
+dataset: medical
+data_dir: data/medical
+files:
+  dataset: Dataset.csv
+  questions: Questions.csv
+  sentences: sentences.csv
+unit_name: sentence
+domain:
+  persona: You are an expert clinical-trial reporting auditor (SPIRIT 2013 / CONSORT
+    2010 guidelines). Your job is to check whether a trial protocol or results paper
+    reports a specific checklist item.
+  general_instruction: This instrument evaluates the adherence of trial protocol and
+    result papers to the SPIRIT and CONSORT reporting guidelines. It contains factual
+    questions about the presence or absence of specific information in these documents.
+    Rely solely on the provided text. Do not include any numbers that are not part
+    of the OPTIONS. Ensure that the numbers and the corresponding option text are
+    consistent and aligned.
+config_hash: 9834e960bf93
+version: '1.1'
+step3_model:
+  backend: openai
+  model: Qwen/Qwen3.8-27B
+  base_url: https://api.deepinfra.com/v1/openai
+  api_key_env: DEEPINFRA_API_KEY
+  max_concurrency: 16
+  extra_body:
+    chat_template_kwargs:
+      enable_thinking: false
+  price_per_m:
+    input: 0.2
+    output: 2.5
+step3_search:
+  variant: s4_das_reranker
+  label: 4. + re-ranker of Das
+  query_prompt: current
+run_meta:
+  step: step3_search_effect
+  dataset: medical
+  variant: s4_das_reranker
+  model: Qwen, thinking off
+  prompt: judge
+  documents: 40
+  mock: false

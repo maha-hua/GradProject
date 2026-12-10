@@ -1,0 +1,22 @@
+{
+  "dataset": "medical",
+  "model": "qwen",
+  "main_metric": "F1",
+  "metric": "F1 (model_decides, after the fixed rules)",
+  "experiment_1": {
+    "qwen": {
+      "F1": 0.8116608340612521,
+      "cost_per_question_cents": 0.04086661835748793
+    },
+    "glimmer": {
+      "F1": 0.797750133676951,
+      "cost_per_question_cents": 0.07393611111111112
+    },
+    "deepseek": {
+      "F1": 0.790046414294175,
+      "cost_per_question_cents": 0.025115845410628015
+    }
+  },
+  "rule": "In each dataset separately: the model with the highest main metric in experiment 1 (the model_decides number, after the two fixed rules, on the whole test split) reads the full document. On an exact tie, the cheaper one per question. The model is chosen once, saved, and never chosen again.",
+  "chosen_on": "2026-11-17"
+}

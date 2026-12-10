@@ -1,0 +1,25 @@
+{
+  "step": "step2_search",
+  "variant": "s5_keywords",
+  "label": "5. + keyword search",
+  "change": "Keyword search (BM25) fused with meaning search.",
+  "query_prompt": "current",
+  "writer": "qwen",
+  "retrieval": {
+    "unit": "sentence",
+    "chunk_size": 4,
+    "keyword_search": true,
+    "rrf_k": 60,
+    "mmr_lambda": null,
+    "use_rerank": true,
+    "neighbors": 1,
+    "max_units": 32,
+    "section_in_text": false,
+    "skip_headings": true,
+    "kind": "bge",
+    "embed_model": "BAAI/bge-large-en-v1.5",
+    "k_candidates": 40,
+    "rerank_model": "mixedbread-ai/mxbai-rerank-large-v1",
+    "top_k": 32
+  }
+}

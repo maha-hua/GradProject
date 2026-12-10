@@ -1,0 +1,11 @@
+{
+  "tasks": 1127,
+  "ran_now": 1127,
+  "errors_now": 0,
+  "minutes": 0.71,
+  "cost_usd_now": 0.0854,
+  "version": "1.1",
+  "config_hash": "9834e960bf93",
+  "what": "queries for the search tests",
+  "model": "qwen"
+}

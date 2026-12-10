@@ -1,0 +1,16 @@
+{
+  "tasks": 2205,
+  "ran_now": 2099,
+  "errors_now": 0,
+  "minutes": 5.2,
+  "cost_usd_now": 0.7685,
+  "version": "1.1",
+  "config_hash": "9834e960bf93",
+  "step": "step2_search",
+  "dataset": "medical",
+  "variant": "queries_glimmer_options",
+  "model": "Glimmer",
+  "prompt": "query_options",
+  "documents": 40,
+  "mock": false
+}

@@ -1,0 +1,16 @@
+{
+  "tasks": 2040,
+  "ran_now": 0,
+  "errors_now": 0,
+  "minutes": 0.0,
+  "cost_usd_now": 0.0,
+  "version": "1.1",
+  "config_hash": "5500ba50bc3d",
+  "step": "step1_qwen_thinking",
+  "dataset": "legal",
+  "variant": "qwen_current",
+  "model": "Qwen, thinking off",
+  "prompt": "judge",
+  "documents": 120,
+  "mock": false
+}

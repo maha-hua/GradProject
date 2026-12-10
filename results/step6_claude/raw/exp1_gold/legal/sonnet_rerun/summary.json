@@ -1,0 +1,18 @@
+{
+  "tasks": 100,
+  "ran_now": 100,
+  "errors_now": 0,
+  "minutes": 0.32,
+  "cost_usd_now": 0.3814,
+  "version": "1.1",
+  "config_hash": "93d2ae43862a",
+  "step": "step6_final_test",
+  "part": "d",
+  "exp": "exp1",
+  "dataset": "legal",
+  "split": "test",
+  "variant": "sonnet_rerun",
+  "model": "sonnet",
+  "documents": 66,
+  "mock": false
+}
