@@ -1,0 +1,24 @@
+test: test1_sentence_w1
+about: 'Search test 1. Das''s search-small-return-big, adapted: search single sentences,
+  each brings 1 sentence before and after.'
+query: item
+retrieval:
+  unit: sentence
+  chunk_size: 4
+  keyword_search: false
+  rrf_k: 60
+  mmr_lambda: null
+  use_rerank: true
+  neighbors: 1
+  max_units: 32
+  section_in_text: false
+  kind: bge
+  embed_model: BAAI/bge-large-en-v1.5
+  k_candidates: 40
+  rerank_model: BAAI/bge-reranker-base
+  top_k: 32
+dataset: legal
+split: train
+limit_docs: null
+tfidf: false
+all_tasks: false

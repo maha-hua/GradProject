@@ -1,0 +1,23 @@
+test: test3_question_query
+about: Search test 3. Same search as test 2, the query is the question text only.
+query: question
+retrieval:
+  unit: sentence
+  chunk_size: 4
+  keyword_search: true
+  rrf_k: 60
+  mmr_lambda: null
+  use_rerank: true
+  neighbors: 1
+  max_units: 32
+  section_in_text: false
+  kind: bge
+  embed_model: BAAI/bge-large-en-v1.5
+  k_candidates: 40
+  rerank_model: BAAI/bge-reranker-base
+  top_k: 32
+dataset: medical
+split: train
+limit_docs: 20
+tfidf: false
+all_tasks: false

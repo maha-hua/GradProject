@@ -1,0 +1,18 @@
+{
+  "tasks": 2091,
+  "ran_now": 0,
+  "errors_now": 0,
+  "minutes": 0.0,
+  "cost_usd_now": 0.0,
+  "version": "1.1",
+  "config_hash": "5ce917169471",
+  "step": "step6_final_test",
+  "part": "d",
+  "exp": "exp5",
+  "dataset": "legal",
+  "split": "test",
+  "variant": "multi_arbiter_sonnet",
+  "model": "qwen+glimmer | arbiter sonnet",
+  "documents": 123,
+  "mock": false
+}

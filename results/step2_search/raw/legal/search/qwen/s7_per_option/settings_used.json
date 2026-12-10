@@ -1,0 +1,25 @@
+{
+  "step": "step2_search",
+  "variant": "s7_per_option",
+  "label": "7. + one query per option",
+  "change": "One query per answer option; the rankings are fused (same search as 5).",
+  "query_prompt": "per_option",
+  "writer": "qwen",
+  "retrieval": {
+    "unit": "sentence",
+    "chunk_size": 4,
+    "keyword_search": true,
+    "rrf_k": 60,
+    "mmr_lambda": null,
+    "use_rerank": true,
+    "neighbors": 1,
+    "max_units": 32,
+    "section_in_text": false,
+    "skip_headings": true,
+    "kind": "bge",
+    "embed_model": "BAAI/bge-large-en-v1.5",
+    "k_candidates": 40,
+    "rerank_model": "mixedbread-ai/mxbai-rerank-large-v1",
+    "top_k": 32
+  }
+}

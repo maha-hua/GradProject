@@ -1,0 +1,13 @@
+date,step,dataset,variant,model,prompt,documents,mock,questions_run_now,errors_now,cost_usd_now,minutes,config_hash
+2026-11-17T12:21:16,step6_final_test,medical,exp4/multi,qwen+glimmer | arbiter deepseek,judge,2,False,207,0,0.2648,2.37,17f8d6b31261
+2026-11-17T12:26:04,step6_final_test,medical,exp5/multi,qwen+glimmer | arbiter deepseek,judge,2,False,207,0,0.3946,4.78,17f8d6b31261
+2026-11-17T12:26:34,step6_final_test,legal,exp4/multi,qwen+glimmer | arbiter deepseek,judge,2,False,34,0,0.0121,0.46,26707b0b6289
+2026-11-17T12:27:33,step6_final_test,legal,exp5/multi,qwen+glimmer | arbiter deepseek,judge,2,False,34,0,0.0183,0.97,26707b0b6289
+2026-11-17T12:57:06,step6_final_test,medical,exp4/multi,qwen+glimmer | arbiter deepseek,judge,40,False,3933,0,4.899,28.78,17f8d6b31261
+2026-11-17T13:50:36,step6_final_test,medical,exp5/multi,qwen+glimmer | arbiter deepseek,judge,40,False,3933,0,7.1251,53.48,17f8d6b31261
+2026-11-17T14:07:16,step6_final_test,legal,exp4/multi,qwen+glimmer | arbiter deepseek,judge,123,False,2057,0,1.8807,15.67,26707b0b6289
+2026-11-17T14:25:16,step6_final_test,legal,exp5/multi,qwen+glimmer | arbiter deepseek,judge,123,False,2057,0,2.4379,18.0,26707b0b6289
+2026-11-17T16:18:23,step6_final_test,medical,exp4/multi,qwen+glimmer | arbiter deepseek,judge,40,False,0,0,0.0,0.0,17f8d6b31261
+2026-11-17T16:18:27,step6_final_test,medical,exp5/multi,qwen+glimmer | arbiter deepseek,judge,40,False,0,0,0.0,0.0,17f8d6b31261
+2026-11-17T16:19:30,step6_final_test,legal,exp4/multi,qwen+glimmer | arbiter deepseek,judge,123,False,0,0,0.0,0.0,26707b0b6289
+2026-11-17T16:19:31,step6_final_test,legal,exp5/multi,qwen+glimmer | arbiter deepseek,judge,123,False,0,0,0.0,0.0,26707b0b6289

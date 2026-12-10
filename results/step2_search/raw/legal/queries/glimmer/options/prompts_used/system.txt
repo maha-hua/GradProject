@@ -1,0 +1,4 @@
+{persona}
+Key principles:
+- Base your judgement ONLY on the TEXT provided. No outside knowledge, no guessing.
+- Answer only with option numbers that exist in the OPTIONS list.

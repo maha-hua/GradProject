@@ -1,0 +1,25 @@
+{
+  "step": "step2_search",
+  "variant": "s1_old",
+  "label": "1. v1.0 search",
+  "change": "The search exactly as in v1.0: chunks of 4 sentences, meaning search, bge re-ranker, 8 chunks.",
+  "query_prompt": "current",
+  "writer": "glimmer",
+  "retrieval": {
+    "unit": "chunk",
+    "chunk_size": 4,
+    "keyword_search": false,
+    "rrf_k": 60,
+    "mmr_lambda": null,
+    "use_rerank": true,
+    "neighbors": 0,
+    "max_units": null,
+    "section_in_text": false,
+    "skip_headings": false,
+    "kind": "bge",
+    "embed_model": "BAAI/bge-large-en-v1.5",
+    "k_candidates": 20,
+    "rerank_model": "BAAI/bge-reranker-base",
+    "top_k": 8
+  }
+}

@@ -29,6 +29,6 @@ jobs:
           from huggingface_hub import HfApi
           HfApi(token=os.environ["HF_TOKEN"]).upload_folder(
               folder_path=".", repo_id=os.environ["HF_SPACE"], repo_type="space",
-              ignore_patterns=[".git/*", ".github/*"], delete_patterns=["*"],
+              ignore_patterns=[".git/*", ".github/*", "results/*", "code/notebooks/*"], delete_patterns=["*"],
               commit_message="Sync from GitHub " + os.environ["GITHUB_SHA"][:7])
           PY

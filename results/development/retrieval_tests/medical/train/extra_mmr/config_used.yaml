@@ -1,0 +1,23 @@
+test: extra_mmr
+about: 'Decision 7 leaves MMR out. This test measures that choice: test 1 plus MMR.'
+query: item
+retrieval:
+  unit: sentence
+  chunk_size: 4
+  keyword_search: false
+  rrf_k: 60
+  mmr_lambda: 0.5
+  use_rerank: true
+  neighbors: 1
+  max_units: 32
+  section_in_text: false
+  kind: bge
+  embed_model: BAAI/bge-large-en-v1.5
+  k_candidates: 40
+  rerank_model: BAAI/bge-reranker-base
+  top_k: 32
+dataset: medical
+split: train
+limit_docs: null
+tfidf: false
+all_tasks: false

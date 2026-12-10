@@ -1,0 +1,16 @@
+{
+  "tasks": 4140,
+  "ran_now": 583,
+  "errors_now": 0,
+  "minutes": 65.53,
+  "cost_usd_now": 1.085,
+  "version": "1.1",
+  "config_hash": "9834e960bf93",
+  "step": "step1_qwen_thinking",
+  "dataset": "medical",
+  "variant": "qwenT_current",
+  "model": "Qwen, thinking on",
+  "prompt": "judge",
+  "documents": 40,
+  "mock": false
+}

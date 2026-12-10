@@ -1,0 +1,19 @@
+{
+  "tasks": 4140,
+  "ran_now": 0,
+  "errors_now": 0,
+  "minutes": 0.0,
+  "cost_usd_now": 0.0,
+  "version": "1.1",
+  "config_hash": "2e17c2ba8054",
+  "step": "step6_final_test",
+  "part": "a",
+  "exp": "exp2",
+  "dataset": "medical",
+  "split": "test",
+  "variant": "qwen",
+  "model": "qwen",
+  "search": "s6_options",
+  "documents": 40,
+  "mock": false
+}

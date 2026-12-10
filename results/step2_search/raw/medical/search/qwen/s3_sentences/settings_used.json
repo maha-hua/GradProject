@@ -1,0 +1,25 @@
+{
+  "step": "step2_search",
+  "variant": "s3_sentences",
+  "label": "3. + single sentences",
+  "change": "Search single sentences; each one returns with one sentence before and after it (Das et al.: search small, return big).",
+  "query_prompt": "current",
+  "writer": "qwen",
+  "retrieval": {
+    "unit": "sentence",
+    "chunk_size": 4,
+    "keyword_search": false,
+    "rrf_k": 60,
+    "mmr_lambda": null,
+    "use_rerank": true,
+    "neighbors": 1,
+    "max_units": 32,
+    "section_in_text": false,
+    "skip_headings": true,
+    "kind": "bge",
+    "embed_model": "BAAI/bge-large-en-v1.5",
+    "k_candidates": 40,
+    "rerank_model": "BAAI/bge-reranker-base",
+    "top_k": 32
+  }
+}

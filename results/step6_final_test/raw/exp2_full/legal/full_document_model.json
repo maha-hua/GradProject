@@ -1,0 +1,22 @@
+{
+  "dataset": "legal",
+  "model": "deepseek",
+  "main_metric": "Accuracy",
+  "metric": "Accuracy (model_decides, after the fixed rules)",
+  "experiment_1": {
+    "qwen": {
+      "Accuracy": 0.7393591582974653,
+      "cost_per_question_cents": 0.03533825920612148
+    },
+    "glimmer": {
+      "Accuracy": 0.6341463414634146,
+      "cost_per_question_cents": 0.06670731707317072
+    },
+    "deepseek": {
+      "Accuracy": 0.8110951697752271,
+      "cost_per_question_cents": 0.021379579148732664
+    }
+  },
+  "rule": "In each dataset separately: the model with the highest main metric in experiment 1 (the model_decides number, after the two fixed rules, on the whole test split) reads the full document. On an exact tie, the cheaper one per question. The model is chosen once, saved, and never chosen again.",
+  "chosen_on": "2026-11-17"
+}

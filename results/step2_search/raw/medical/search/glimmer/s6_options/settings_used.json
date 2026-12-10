@@ -1,0 +1,25 @@
+{
+  "step": "step2_search",
+  "variant": "s6_options",
+  "label": "6. + options in the query",
+  "change": "The model sees the answer options while it writes the query (same search as 5).",
+  "query_prompt": "options",
+  "writer": "glimmer",
+  "retrieval": {
+    "unit": "sentence",
+    "chunk_size": 4,
+    "keyword_search": true,
+    "rrf_k": 60,
+    "mmr_lambda": null,
+    "use_rerank": true,
+    "neighbors": 1,
+    "max_units": 32,
+    "section_in_text": false,
+    "skip_headings": true,
+    "kind": "bge",
+    "embed_model": "BAAI/bge-large-en-v1.5",
+    "k_candidates": 40,
+    "rerank_model": "mixedbread-ai/mxbai-rerank-large-v1",
+    "top_k": 32
+  }
+}

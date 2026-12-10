@@ -1,0 +1,23 @@
+test: new_search_model_query
+about: 'The new system: winning search, query written by Qwen.'
+query: model:qwen
+retrieval:
+  unit: sentence
+  chunk_size: 4
+  keyword_search: true
+  rrf_k: 60
+  mmr_lambda: null
+  use_rerank: true
+  neighbors: 1
+  max_units: 32
+  section_in_text: false
+  kind: bge
+  embed_model: BAAI/bge-large-en-v1.5
+  k_candidates: 40
+  rerank_model: mixedbread-ai/mxbai-rerank-large-v1
+  top_k: 32
+dataset: medical
+split: train
+limit_docs: 20
+tfidf: false
+all_tasks: false

@@ -1,0 +1,23 @@
+test: test1_sentence_w2
+about: Search test 1 with 2 neighbours on each side.
+query: item
+retrieval:
+  unit: sentence
+  chunk_size: 4
+  keyword_search: false
+  rrf_k: 60
+  mmr_lambda: null
+  use_rerank: true
+  neighbors: 2
+  max_units: 32
+  section_in_text: false
+  kind: bge
+  embed_model: BAAI/bge-large-en-v1.5
+  k_candidates: 40
+  rerank_model: BAAI/bge-reranker-base
+  top_k: 32
+dataset: legal
+split: train
+limit_docs: null
+tfidf: false
+all_tasks: false

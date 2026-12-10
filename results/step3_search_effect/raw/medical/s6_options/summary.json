@@ -1,0 +1,16 @@
+{
+  "tasks": 4140,
+  "ran_now": 3933,
+  "errors_now": 0,
+  "minutes": 15.77,
+  "cost_usd_now": 2.186,
+  "version": "1.1",
+  "config_hash": "9834e960bf93",
+  "step": "step3_search_effect",
+  "dataset": "medical",
+  "variant": "s6_options",
+  "model": "Qwen, thinking off",
+  "prompt": "judge",
+  "documents": 40,
+  "mock": false
+}

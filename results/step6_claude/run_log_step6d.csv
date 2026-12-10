@@ -1,0 +1,32 @@
+date,step,dataset,variant,model,prompt,documents,mock,questions_run_now,errors_now,cost_usd_now,minutes,config_hash
+2026-12-01T17:22:18,step6_final_test,medical,exp4/multi_arbiter_haiku,qwen+glimmer | arbiter haiku,judge,40,False,4140,0,0.2177,1.14,407ff0ca4f60
+2026-12-01T17:22:35,step6_final_test,medical,exp4/multi_arbiter_sonnet,qwen+glimmer | arbiter sonnet,judge,40,False,4140,0,4.2839,1.66,2b80aaca9172
+2026-12-01T17:23:35,step6_final_test,medical,exp5/multi_arbiter_haiku,qwen+glimmer | arbiter haiku,judge,40,False,4140,0,0.2787,1.13,407ff0ca4f60
+2026-12-01T17:24:04,step6_final_test,legal,exp4/multi_arbiter_haiku,qwen+glimmer | arbiter haiku,judge,123,False,2091,0,0.0766,0.43,8bcb8a5bbdc0
+2026-12-01T17:24:32,step6_final_test,legal,exp5/multi_arbiter_haiku,qwen+glimmer | arbiter haiku,judge,123,False,2091,0,0.0892,0.44,8bcb8a5bbdc0
+2026-12-01T18:03:19,step6_final_test,medical,exp4/multi_arbiter_haiku,qwen+glimmer | arbiter haiku,judge,40,False,0,0,0.0,0.0,407ff0ca4f60
+2026-12-01T18:03:29,step6_final_test,medical,exp5/multi_arbiter_haiku,qwen+glimmer | arbiter haiku,judge,40,False,0,0,0.0,0.0,407ff0ca4f60
+2026-12-01T18:03:34,step6_final_test,legal,exp4/multi_arbiter_haiku,qwen+glimmer | arbiter haiku,judge,123,False,0,0,0.0,0.0,8bcb8a5bbdc0
+2026-12-01T18:03:38,step6_final_test,legal,exp5/multi_arbiter_haiku,qwen+glimmer | arbiter haiku,judge,123,False,0,0,0.0,0.0,8bcb8a5bbdc0
+2026-12-01T19:23:30,step6_final_test,medical,exp4/multi_arbiter_haiku,qwen+glimmer | arbiter haiku,judge,40,False,0,0,0.0,0.0,407ff0ca4f60
+2026-12-01T19:23:36,step6_final_test,medical,exp5/multi_arbiter_haiku,qwen+glimmer | arbiter haiku,judge,40,False,0,0,0.0,0.0,407ff0ca4f60
+2026-12-01T19:23:37,step6_final_test,legal,exp4/multi_arbiter_haiku,qwen+glimmer | arbiter haiku,judge,123,False,0,0,0.0,0.0,8bcb8a5bbdc0
+2026-12-01T19:23:39,step6_final_test,legal,exp5/multi_arbiter_haiku,qwen+glimmer | arbiter haiku,judge,123,False,0,0,0.0,0.0,8bcb8a5bbdc0
+2026-12-01T19:33:27,step6_final_test,medical,exp4/multi_arbiter_sonnet,qwen+glimmer | arbiter sonnet,judge,40,False,0,0,0.0,0.0,2b80aaca9172
+2026-12-01T19:33:42,step6_final_test,medical,exp5/multi_arbiter_sonnet,qwen+glimmer | arbiter sonnet,judge,40,False,0,0,0.0,0.0,2b80aaca9172
+2026-12-01T20:03:45,step6_final_test,medical,exp4/multi_arbiter_sonnet,qwen+glimmer | arbiter sonnet,judge,40,False,0,0,0.0,0.0,2b80aaca9172
+2026-12-01T20:03:53,step6_final_test,medical,exp5/multi_arbiter_sonnet,qwen+glimmer | arbiter sonnet,judge,40,False,0,0,0.0,0.0,2b80aaca9172
+2026-12-01T20:11:37,step6_final_test,medical,exp1/haiku_rerun,haiku,judge,34,False,100,0,0.0248,0.42,06b1e783db0e
+2026-12-01T20:11:55,step6_final_test,legal,exp1/haiku_rerun,haiku,judge,66,False,100,0,0.0196,0.27,99e60607568b
+2026-12-01T20:17:41,step6_final_test,medical,exp4/multi_arbiter_sonnet,qwen+glimmer | arbiter sonnet,judge,40,False,0,0,0.0,0.0,2b80aaca9172
+2026-12-01T20:17:51,step6_final_test,medical,exp5/multi_arbiter_sonnet,qwen+glimmer | arbiter sonnet,judge,40,False,0,0,0.0,0.0,2b80aaca9172
+2026-12-01T21:24:12,step6_final_test,medical,exp1/sonnet_rerun,sonnet,judge,34,False,100,0,0.4866,0.37,df22e3aca64a
+2026-12-02T06:12:27,step6_final_test,legal,exp4/multi_arbiter_sonnet,qwen+glimmer | arbiter sonnet,judge,123,False,2091,0,1.5199,0.73,5ce917169471
+2026-12-02T06:13:15,step6_final_test,legal,exp5/multi_arbiter_sonnet,qwen+glimmer | arbiter sonnet,judge,123,False,2091,0,1.7717,0.75,5ce917169471
+2026-12-02T09:01:41,step6_final_test,legal,exp4/multi_arbiter_sonnet,qwen+glimmer | arbiter sonnet,judge,123,False,0,0,0.0,0.0,5ce917169471
+2026-12-02T09:01:45,step6_final_test,legal,exp5/multi_arbiter_sonnet,qwen+glimmer | arbiter sonnet,judge,123,False,0,0,0.0,0.0,5ce917169471
+2026-12-02T10:46:49,step6_final_test,legal,exp4/multi_arbiter_sonnet,qwen+glimmer | arbiter sonnet,judge,123,False,0,0,0.0,0.0,5ce917169471
+2026-12-02T10:46:55,step6_final_test,legal,exp5/multi_arbiter_sonnet,qwen+glimmer | arbiter sonnet,judge,123,False,0,0,0.0,0.0,5ce917169471
+2026-12-02T10:48:52,step6_final_test,medical,exp1/sonnet_rerun,sonnet,judge,34,False,0,0,0.0,0.0,df22e3aca64a
+2026-12-02T11:09:31,step6_final_test,medical,exp1/sonnet_rerun,sonnet,judge,34,False,0,0,0.0,0.0,df22e3aca64a
+2026-12-03T10:48:50,step6_final_test,legal,exp1/sonnet_rerun,sonnet,judge,66,False,100,0,0.3814,0.32,93d2ae43862a

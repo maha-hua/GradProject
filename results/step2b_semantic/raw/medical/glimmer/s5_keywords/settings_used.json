@@ -1,0 +1,10 @@
+{
+  "step": "step2b_semantic",
+  "variant": "s5_keywords",
+  "writer": "glimmer",
+  "judge": "deepseek",
+  "judge_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "prompt": "context_recall",
+  "prompt_sha": "ea7cecc324f3",
+  "judged_exact_hits": false
+}
