@@ -47,7 +47,6 @@ code/
 │                   dev_sample.yaml = the development documents (drawn once, do not edit)
 ├── evaluation/     stepX.py = the logic of each step; metrics, rules, paired intervals, Excel writers
 ├── notebooks/      run buttons, one per step (the logic lives in the .py files)
-├── demo/           the demo page (Gradio), Step 7
 ├── tests/          free tests (fake models, synthetic data)
 └── run.py          one entry point for a single experiment from the command line
 ```
@@ -68,7 +67,7 @@ Every step has the same five pieces. A step refuses to start until the steps bef
 | 3. Does the search change the answer | `step3_search_effect.yaml` | `step3.py` | `step3_search_effect_on_answers` | `step3_search_effect/` |
 | 6. The final test (test split) | `step6_final_test.yaml` | `step6.py` | `step6a_...`, `step6b_...`, `step6c_...`, `step6_results_to_excel` | `step6_final_test/` |
 | 6. The final test: Claude Haiku and Sonnet | (as Step 6) | `claude_runs.py`, `step6.py` | `run_1_haiku_all`, `run_2_sonnet_medical`, `run_3_sonnet_legal_anthropic` | `step6_claude/`, `analysis/` |
-| 7. The demo | `demo.yaml` | `demo/` | `step7_demo` | (none) |
+| 7. The demo | (see the `demo/` folder at the top of the repository) | | | |
 | Analysis of the final results (free) | (none) | `diagnostics.py` | `results_analysis/analysis_1_core`, `results_analysis/analysis_2_rest_and_manual` | `analysis/` |
 | Report figures (free) | (none) | `step6.py`, `paired.py`, `diagnostics.py` | `report_figures` | `report_figures/` |
 
@@ -108,7 +107,7 @@ The paid runs read their API keys from environment variables: `DEEPINFRA_API_KEY
 ```
 python tests/test_retrieval.py
 python tests/test_smoke.py
-python tests/test_step1.py      # and test_step2, test_step3, test_step6, test_demo
+python tests/test_step1.py      # and test_step2, test_step3, test_step6
 ```
 
 ## Early development: search tests (free, need a GPU for the search models)
