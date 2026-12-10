@@ -157,7 +157,7 @@ function refresh() {
   $("#r-model").textContent = s.label;
   $("#r-cost").textContent = s.usd_per_question != null ? money(s.usd_per_question) : "–";
   $("#score-note").innerHTML = s.test_f1 != null
-    ? `<span>On the test split this system scored <b>${f1Name()} ${s.test_f1.toFixed(3)}</b> and <b>Accuracy ${s.test_accuracy.toFixed(3)}</b>, at an average cost of <b>${money(s.usd_per_question)}</b> ((¢ = US cents)) per question.</span>` : "";
+    ? `<span>On the test split this system scored <b>${f1Name()} ${s.test_f1.toFixed(3)}</b> and <b>Accuracy ${s.test_accuracy.toFixed(3)}</b>, at an average cost of <b>${money(s.usd_per_question)}</b> (¢ = US cents) per question.</span>` : "";
   $("#run").disabled = !(state.doc && state.q && s.available) || state.running;
 }
 
