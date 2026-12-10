@@ -1,7 +1,7 @@
 // Checklist Verifier: the page. All answers come from the server (/api/run), live.
 const $ = (s) => document.querySelector(s);
 const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const money = (usd, d = 4) => "$" + Number(usd || 0).toFixed(d);
+const money = (usd) => (Number(usd || 0) * 100).toFixed(3) + "¢";
 const f1Name = () => (state.ds === "legal" ? "Macro-F1" : "F1");
 
 const state = { meta: null, ds: "medical", docs: [], doc: null, questions: [], q: null, system: null,
@@ -157,7 +157,7 @@ function refresh() {
   $("#r-model").textContent = s.label;
   $("#r-cost").textContent = s.usd_per_question != null ? money(s.usd_per_question) : "–";
   $("#score-note").innerHTML = s.test_f1 != null
-    ? `<span>On the test split this system scored <b>${f1Name()} ${s.test_f1.toFixed(3)}</b> and <b>Accuracy ${s.test_accuracy.toFixed(3)}</b>, at an average cost of <b>${money(s.usd_per_question)}</b> (US dollars) per question.</span>` : "";
+    ? `<span>On the test split this system scored <b>${f1Name()} ${s.test_f1.toFixed(3)}</b> and <b>Accuracy ${s.test_accuracy.toFixed(3)}</b>, at an average cost of <b>${money(s.usd_per_question)}</b> ((¢ = US cents)) per question.</span>` : "";
   $("#run").disabled = !(state.doc && state.q && s.available) || state.running;
 }
 
