@@ -25,4 +25,4 @@ python demo/server.py --mock
 `demo/data/` holds the test split only, built by `demo/build_pack.py`.
 
 - ContractNLI (Koreeda and Manning, 2021), Hitachi America, Ltd., CC BY 4.0: `demo/data/legal/LICENSE` and `TERMS`.
-- SPIRIT-CONSORT-ELM (Jiang et al., 2026): used under the terms of its authors.
+- SPIRIT-CONSORT-ELM (Jiang et al., npj Digital Medicine, 2026), CC BY 4.0: data and code at https://osf.io/kznx4/.
